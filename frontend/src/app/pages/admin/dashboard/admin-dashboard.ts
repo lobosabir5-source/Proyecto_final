@@ -13,12 +13,13 @@ import { PlanAdminService } from '../../../services/plan-admin.service';
 import { ReporteService } from '../../../services/reporte.service';
 import { UsuarioService } from '../../../services/usuario.service';
 import { leerErrorApi } from '../../../utils/api-error';
+import { IoRecomendacionesPanel } from './io-recomendaciones-panel';
 
 Chart.register(...registerables);
 
 @Component({
   selector: 'app-admin-dashboard',
-  imports: [RouterLink, DecimalPipe, Icon, StatCard, BaseChartDirective],
+  imports: [RouterLink, DecimalPipe, Icon, StatCard, BaseChartDirective, IoRecomendacionesPanel],
   templateUrl: './admin-dashboard.html',
   styleUrl: './admin-dashboard.css'
 })
