@@ -150,15 +150,15 @@ export class ChatWidgetComponent {
   constructor() {
     this.restaurar();
 
-    // Guarda la conversación mientras dure la pestaña
+    // Guarda la conversación
     effect(() => {
       const mensajes = this.mensajes();
       try {
         sessionStorage.setItem(this.clave, JSON.stringify({ sessionId: this.sessionId, mensajes }));
-      } catch { /* sin almacenamiento disponible */ }
+      } catch { }
     });
 
-    // Baja el scroll al último mensaje
+   
     effect(() => {
       this.mensajes();
       this.escribiendo();
@@ -179,7 +179,7 @@ export class ChatWidgetComponent {
     this.escribiendo.set(true);
 
     try {
-      // fetch (y no HttpClient) para no mandar el JWT del gimnasio a n8n
+      
       const res = await fetch(CHAT_WEBHOOK_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -208,7 +208,7 @@ export class ChatWidgetComponent {
   }
 
   nuevaConversacion(): void {
-    this.sessionId = crypto.randomUUID(); // memoria nueva en n8n
+    this.sessionId = crypto.randomUUID(); 
     this.saludar();
   }
 

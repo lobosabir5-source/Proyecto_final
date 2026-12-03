@@ -1,53 +1,51 @@
-import { Component, input } from '@angular/core';
+import { Component, computed, input } from '@angular/core';
 import { Configuracion } from '../../../services/configuracion.service';
+import { RedIcono, filtrarRedes, norm } from './red-icono';
 
 @Component({
   selector: 'app-contacto-section',
   standalone: true,
-  host: { class: 'relative z-10 block' },
+  imports: [RedIcono],
+  host: { class: 'block' },
   template: `
-    <section id="contacto" class="px-6 py-24 bg-neutral-900/30 scroll-mt-24">
-      <div class="max-w-4xl mx-auto text-center mb-14">
-        <p class="text-yellow-400 text-xs tracking-[0.4em] font-bold mb-3">HABLEMOS</p>
-        <h2 class="font-bebas text-5xl sm:text-6xl">CONTACTO</h2>
+    <section id="contacto" class="px-6 py-24 max-w-6xl mx-auto scroll-mt-20 grid lg:grid-cols-2 gap-12 items-center">
+      <div>
+        <p class="flex items-center gap-3 text-yellow-400 text-xs tracking-[0.3em] font-semibold mb-4">
+          <span class="w-8 h-px bg-yellow-400"></span>CONTACTO
+        </p>
+        <h2 class="font-bebas text-5xl sm:text-6xl leading-none">Hablemos</h2>
       </div>
 
-      <div class="max-w-4xl mx-auto grid sm:grid-cols-2 gap-6 text-center">
-        @for (t of config()?.telefonos ?? []; track t.id) {
-          <div class="p-6 border border-neutral-800">
-            <p class="text-yellow-400 font-bold mb-1">{{ t.etiqueta || 'Teléfono' }}</p>
-            <a [href]="t.whatsapp ? whatsapp(t.numero) : 'tel:' + t.numero"
-               class="text-neutral-300 hover:text-yellow-400">{{ t.numero }}{{ t.whatsapp ? ' · WhatsApp' : '' }}</a>
-          </div>
-        }
-        @for (r of config()?.redesSociales ?? []; track r.id) {
-          <a [href]="r.url" target="_blank" rel="noopener noreferrer"
-             class="p-6 border border-neutral-800 hover:border-yellow-500/50 transition-colors">
-            <p class="text-yellow-400 font-bold">{{ r.plataforma }}</p>
-            <p class="text-neutral-300 text-sm">{{ r.nombreUsuario || r.url }}</p>
+      <div>
+        @for (t of telefonos(); track t.id) {
+          <a [href]="t.whatsapp ? whatsapp(t.numero) : 'tel:' + t.numero"
+             [attr.target]="t.whatsapp ? '_blank' : null" rel="noopener noreferrer"
+             class="group flex items-center justify-between py-5 border-y border-neutral-800 hover:border-yellow-400 transition-colors">
+            <span class="text-neutral-400">{{ t.etiqueta || 'Teléfono' }}{{ t.whatsapp ? ' · WhatsApp' : '' }}</span>
+            <span class="font-bebas text-3xl tracking-wide group-hover:text-yellow-400 transition-colors">{{ t.numero }}</span>
           </a>
         }
-        @if (config()?.correoContacto; as correo) {
-          <a [href]="'mailto:' + correo" class="p-6 border border-neutral-800 text-neutral-300">Correo: {{ correo }}</a>
-        }
-      </div>
 
-      @if ((config()?.horarios?.length ?? 0) > 0) {
-        <div class="max-w-2xl mx-auto mt-12">
-          <h3 class="text-yellow-400 font-bold text-center mb-4">HORARIOS DE ATENCIÓN</h3>
-          @for (h of config()?.horarios ?? []; track h.id) {
-            <div class="flex justify-between border-b border-neutral-800 py-2 text-sm">
-              <span>{{ dias[h.diaSemana] || 'Día' }}</span>
-              <span>{{ h.cerrado ? 'Cerrado' : h.apertura?.slice(0, 5) + ' – ' + h.cierre?.slice(0, 5) }}</span>
-            </div>
+        <div class="flex flex-wrap gap-3 mt-6">
+          @for (r of redes(); track r.id) {
+            <a [href]="r.url" target="_blank" rel="noopener noreferrer"
+               class="flex items-center gap-3 border border-neutral-700 px-5 py-3 text-sm font-semibold text-neutral-200 hover:border-yellow-400 hover:text-yellow-400 transition-colors">
+              <app-red-icono [plataforma]="r.plataforma" [size]="18" />
+              {{ r.plataforma }}
+            </a>
           }
         </div>
-      }
+      </div>
     </section>
   `
 })
 export class ContactoSection {
   config = input<Configuracion | null>(null);
-  dias: Record<number, string> = { 1: 'Lunes', 2: 'Martes', 3: 'Miércoles', 4: 'Jueves', 5: 'Viernes', 6: 'Sábado', 7: 'Domingo' };
+
+  telefonos = computed(() =>
+    (this.config()?.telefonos ?? []).filter(t => norm(t.etiqueta).includes('recepcion'))
+  );
+  redes = computed(() => filtrarRedes(this.config()?.redesSociales));
+
   whatsapp = (n: string) => `https://wa.me/${n.replace(/\D/g, '')}`;
 }

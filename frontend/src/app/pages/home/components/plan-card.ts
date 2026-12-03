@@ -7,58 +7,50 @@ import { resolverImagen } from '../../../utils/imagen';
   selector: 'app-plan-card',
   standalone: true,
   imports: [RouterLink],
-  host: { class: 'block' },
+  host: { class: 'block h-full' },
   template: `
-    <div class="group border overflow-hidden transition-all duration-300 hover:-translate-y-2 hover:scale-[1.02]
-                hover:border-yellow-400 hover:shadow-[0_0_35px_rgba(250,204,21,0.35)]"
-         [class]="plan().destacado
-           ? 'bg-yellow-400 text-neutral-950 border-yellow-400 shadow-[0_0_40px_rgba(250,204,21,0.35)] lg:-translate-y-4'
-           : 'bg-neutral-900/60 border-neutral-800 text-white'">
+    <article class="relative h-full flex flex-col border bg-neutral-950/85 backdrop-blur-sm p-7 transition-colors"
+             [class]="plan().destacado ? 'border-yellow-400' : 'border-neutral-800 hover:border-neutral-600'">
 
-      <div class="relative h-40 overflow-hidden">
-        @if (imagen(); as src) {
-          <img [src]="src" [alt]="plan().nombre" loading="lazy"
-               class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
-        } @else {
-          <div class="w-full h-full flex items-center justify-center bg-neutral-800 text-yellow-400 font-bebas text-3xl">GOLD'S GYM</div>
+      @if (plan().destacado) {
+        <span class="absolute -top-3 left-7 bg-yellow-400 text-neutral-950 text-[10px] font-bold tracking-widest px-3 py-1 uppercase">Recomendado</span>
+      }
+
+      @if (imagen(); as src) {
+        <img [src]="src" [alt]="plan().nombre" loading="lazy" class="h-36 w-[calc(100%+3.5rem)] max-w-none -mx-7 -mt-7 mb-6 object-cover" />
+      }
+
+      <h3 class="font-bebas text-3xl leading-none">{{ plan().nombre }}</h3>
+      <p class="text-xs text-neutral-500 mt-2">{{ plan().horario || plan().descripcion || 'Consulta los horarios en recepción' }}</p>
+
+      <p class="mt-6 mb-6 flex items-baseline gap-2">
+        <span class="font-bebas text-5xl text-yellow-400 leading-none">{{ plan().precio }}</span>
+        <span class="text-sm text-neutral-400">Bs · {{ plan().duracionDias }} días</span>
+      </p>
+
+      <ul class="space-y-2.5 border-t border-neutral-800 pt-5 mb-7 text-sm text-neutral-300 flex-1">
+        @for (b of beneficios(); track $index) {
+          <li class="flex items-start gap-2.5">
+            <span class="text-yellow-400 leading-5">—</span>
+            <span>{{ b }}</span>
+          </li>
         }
-        <div class="absolute inset-0 bg-linear-to-t from-neutral-950/80 to-transparent"></div>
-      </div>
+      </ul>
 
-      <div class="p-6">
-        <p class="font-bebas text-2xl mb-1">{{ plan().nombre }}</p>
-        <p class="text-xs mb-4" [class]="plan().destacado ? 'text-neutral-800' : 'text-neutral-400'">
-          {{ plan().horario || plan().descripcion || 'Consulta los horarios en recepción' }}
+      @if (planActual(); as actual) {
+        <p class="text-center py-3 text-sm font-semibold border border-neutral-700 text-neutral-300">
+          {{ actual === plan().nombre ? 'Tu plan actual' : 'Ya elegiste un plan' }}
         </p>
-        <p class="mb-5">
-          <span class="font-bebas text-4xl">{{ plan().precio }}</span>
-          <span class="text-xs"> Bs / {{ plan().duracionDias }} días</span>
-        </p>
-
-        <ul class="space-y-2 mb-6 text-xs">
-          @for (b of beneficios(); track $index) {
-            <li class="flex items-start gap-2">
-              <span [class]="plan().destacado ? 'text-neutral-800' : 'text-yellow-400'">✓</span>
-              <span>{{ b }}</span>
-            </li>
-          }
-        </ul>
-
-        @if (planActual(); as actual) {
-          <p class="text-center w-full py-3 text-sm font-bold border border-current opacity-80">
-            {{ actual === plan().nombre ? '✓ TU PLAN ACTUAL' : 'Usted ya eligió un plan' }}
-          </p>
-        } @else {
-          <a [routerLink]="esCliente() ? '/cliente/suscripcion' : '/registro'"
-             class="block text-center w-full py-3 font-bold tracking-wide text-sm transition-all duration-300 hover:scale-[1.03]"
-             [class]="plan().destacado
-               ? 'bg-neutral-950 text-yellow-400 hover:bg-neutral-800'
-               : 'bg-yellow-400 text-neutral-950 hover:bg-yellow-300 hover:shadow-[0_0_20px_rgba(250,204,21,0.5)]'">
-            ELEGIR PLAN
-          </a>
-        }
-      </div>
-    </div>
+      } @else {
+        <a [routerLink]="esCliente() ? '/cliente/suscripcion' : '/registro'"
+           class="block text-center py-3 font-semibold text-sm transition-colors"
+           [class]="plan().destacado
+             ? 'bg-yellow-400 text-neutral-950 hover:bg-yellow-300'
+             : 'border border-neutral-600 hover:border-yellow-400 hover:text-yellow-400'">
+          Elegir plan
+        </a>
+      }
+    </article>
   `
 })
 export class PlanCard {

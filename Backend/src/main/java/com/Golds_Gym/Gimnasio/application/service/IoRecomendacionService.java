@@ -94,7 +94,7 @@ public class IoRecomendacionService {
             resumen.put(s, lista.stream().filter(r -> r.severidad().equals(s)).count());
         }
         InformeIa ia = informes.findFirstByOrderByGeneradoEnDesc()
-                .map(i -> new InformeIa(i.getGeneradoEn(), i.getOrigen(), i.getResumen()))
+                .map(i -> new InformeIa(i.getGeneradoEn(), i.getOrigen(), actualizarTituloResumen(i.getResumen())))
                 .orElse(null);
         return new Panel(LocalDateTime.now(), ventanaDias, colasVentanaDias, supuestos(), resumen, lista, ia);
     }
@@ -102,10 +102,16 @@ public class IoRecomendacionService {
     @Transactional
     public InformeIa guardarInforme(String resumen, String origen) {
         IoInforme i = new IoInforme();
-        i.setResumen(resumen.trim());
+        i.setResumen(actualizarTituloResumen(resumen.trim()));
         i.setOrigen(origen);
         i = informes.save(i);
         return new InformeIa(i.getGeneradoEn(), i.getOrigen(), i.getResumen());
+    }
+
+    private static String actualizarTituloResumen(String resumen) {
+        return resumen.replaceFirst(
+                "(?i)^\\s*Resumen ejecutivo de Investigación Operativa para Gold's Gym\\.",
+                "Resumen general para Gold's Gym.");
     }
 
     // ------------------------------------------------------------ inventario

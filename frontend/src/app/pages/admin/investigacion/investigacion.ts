@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+  import { Component, inject, signal } from '@angular/core';
 import { DecimalPipe } from '@angular/common';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { HttpErrorResponse } from '@angular/common/http';
@@ -27,7 +27,7 @@ import { leerErrorApi } from '../../../utils/api-error';
   @if (error()) { <div role="alert" class="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700">{{ error() }}</div> }
 
   @if (tab() === 'colas') {
-    <form [formGroup]="colasForm" (ngSubmit)="calcularColas()" class="grid gap-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm md:grid-cols-3">
+    <form [formGroup]="colasForm" (ngSubmit)="calcularColas()" class="grid gap-4 rounded-xl border border-slate-200 bg-black p-5 shadow-sm md:grid-cols-3">
       <label class="text-sm font-medium">Tasa de llegadas (λ)<input type="number" step="any" formControlName="tasaLlegadas" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2" /></label>
       <label class="text-sm font-medium">Tasa de servicio (μ)<input type="number" step="any" formControlName="tasaServicio" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2" /></label>
       <label class="text-sm font-medium">Servidores (s)<input type="number" formControlName="servidores" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2" /></label>
@@ -54,7 +54,7 @@ import { leerErrorApi } from '../../../utils/api-error';
       </div>
     }
   } @else {
-    <form [formGroup]="eoqForm" (ngSubmit)="calcularEoq()" class="grid gap-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm md:grid-cols-3">
+    <form [formGroup]="eoqForm" (ngSubmit)="calcularEoq()" class="grid gap-4 rounded-xl border border-slate-200 bg-black p-5 shadow-sm md:grid-cols-3">
       <label class="text-sm font-medium">Demanda anual (D)<input type="number" step="any" formControlName="demandaAnual" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2" /></label>
       <label class="text-sm font-medium">Costo por pedido (S)<input type="number" step="any" formControlName="costoPorPedido" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2" /></label>
       <label class="text-sm font-medium">Costo de mantenimiento anual (H)<input type="number" step="any" formControlName="costoMantenimientoAnual" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2" /></label>

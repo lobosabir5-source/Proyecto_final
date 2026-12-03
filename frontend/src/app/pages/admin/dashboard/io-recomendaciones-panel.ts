@@ -17,7 +17,7 @@ type Filtro = 'TODOS' | ModuloIo;
   template: `
 <article class="panel">
   <header class="panel-header">
-    <h2 class="panel-title">Investigación Operativa · Recomendaciones</h2>
+    <h2 class="panel-title">Resumen general para Gold's Gym</h2>
     <button type="button" class="btn btn-secondary" [disabled]="cargando()" (click)="cargar()">
       {{ cargando() ? 'Calculando...' : 'Recalcular' }}
     </button>
@@ -39,9 +39,9 @@ type Filtro = 'TODOS' | ModuloIo;
       @if (p.informeIa; as ia) {
         <div class="rounded-lg border border-yellow-500/40 bg-yellow-400/5 p-4">
           <p class="mb-1 text-xs font-semibold uppercase tracking-wider text-yellow-400">
-            Resumen automático (IA vía n8n) · {{ ia.generadoEn | date:'dd/MM/yyyy HH:mm' }}
+            Resumen automático - {{ ia.generadoEn | date:'dd/MM/yyyy HH:mm' }}
           </p>
-          <p class="whitespace-pre-line text-sm text-neutral-200">{{ ia.resumen }}</p>
+          <p class="whitespace-pre-line text-sm text-neutral-200">{{ resumenVisible(ia.resumen) }}</p>
         </div>
       } @else {
         <p class="text-xs text-neutral-400">Aún no hay resumen de IA; se generará cuando n8n ejecute el flujo programado.</p>
@@ -132,6 +132,12 @@ export class IoRecomendacionesPanel implements OnInit {
   }
 
   tieneDatos(d: Record<string, unknown>): boolean { return Object.keys(d ?? {}).length > 0; }
+
+  resumenVisible(resumen: string): string {
+    const lineas = resumen.split(/\r?\n/);
+    lineas[0] = "Resumen general para Gold's Gym.";
+    return lineas.join('\n');
+  }
 
   etiqueta(s: SeveridadIo): string {
     return { ALTA: 'Alta', MEDIA: 'Media', BAJA: 'Baja', INFO: 'Info' }[s];

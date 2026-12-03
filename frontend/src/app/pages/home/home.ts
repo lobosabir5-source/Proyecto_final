@@ -7,6 +7,7 @@ import { ConfiguracionService, Configuracion } from '../../services/configuracio
 import { PromocionPublicaService, PromocionPublica } from '../../services/promocion-publica.service';
 import { HomeNavbar } from './components/home-navbar';
 import { HomeHero } from './components/home-hero';
+import { HomeFondo } from './components/home-fondo';
 import { PlanesSection } from './components/planes-section';
 import { PromocionesSection } from './components/promociones-section';
 import { UbicacionSection } from './components/ubicacion-section';
@@ -18,7 +19,7 @@ import { HorariosSection } from './components/horarios-section';
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [HomeNavbar, HomeHero, NosotrosSection, PlanesSection, PromocionesSection, GaleriaSection, HorariosSection, UbicacionSection, ContactoSection],
+  imports: [HomeFondo, HomeNavbar, HomeHero, NosotrosSection, PlanesSection, PromocionesSection, GaleriaSection, HorariosSection, UbicacionSection, ContactoSection],
   templateUrl: './home.html'
 })
 export class Home implements OnInit {
@@ -31,7 +32,6 @@ export class Home implements OnInit {
   nombre = computed(() => this.auth.nombreVisible());
   esCliente = computed(() => this.auth.hasRole('CLIENTE'));
 
-  // Nombre del plan que el cliente ya tiene (null si no es cliente o si no tiene ninguno asignado)
   planActual = computed(() =>
     this.esCliente()
       ? this.clienteSrv.membresias().find(m => ['PENDIENTE', 'ACTIVA', 'POR_VENCER'].includes(m.estado))?.plan ?? null
@@ -43,6 +43,7 @@ export class Home implements OnInit {
   planes: Plan[] = [];
   cargandoPlanes = true;
   errorPlanes = false;
+  anio = new Date().getFullYear();
 
   ngOnInit(): void {
     if (this.esCliente()) this.clienteSrv.cargar();

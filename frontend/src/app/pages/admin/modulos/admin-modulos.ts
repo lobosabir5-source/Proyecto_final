@@ -77,6 +77,7 @@ export class AdminClientes {}
 export class AdminPersonal {
   cfg: CrudCfg = {
     titulo: 'Personal', subtitulo: 'Empleados y cargos del gimnasio', singular: 'empleado',
+    temaOscuro: true,
     ruta: '/admin/personal', paramBusqueda: 'texto', puedeEliminar: false,
     filtros: [
       { param: 'cargo', label: 'Cargo', opciones: op('ADMINISTRATIVO', 'INSTRUCTOR', 'LIMPIEZA') },
@@ -113,6 +114,7 @@ export class AdminPersonal {
 export class AdminAsistenciaPersonal {
   cfg: CrudCfg = {
     titulo: 'Asistencia del personal', subtitulo: 'Registro de asistencia por turnos', singular: 'asistencia',
+    temaOscuro: true,
     ruta: '/admin/asistencias-personal', puedeEliminar: true,
     campos: [
       { key: 'personalId', label: 'Empleado', tipo: 'select', requerido: true, opcionesRemotas: personalRemoto },
@@ -137,6 +139,7 @@ export class AdminAsistenciaPersonal {
 export class AdminInventario {
   cfg: CrudCfg = {
     titulo: 'Inventario general', subtitulo: 'Materiales, existencias y mínimos', singular: 'insumo',
+    temaOscuro: true,
     ruta: '/admin/inventario-general', paramBusqueda: 'nombre', puedeEliminar: true,
     filtros: [{ param: 'categoria', label: 'Categoría', opciones: op('LIMPIEZA', 'BEBIDA', 'LACTEO', 'OTRO') }],
     campos: [
@@ -159,6 +162,7 @@ export class AdminInventario {
 export class AdminEquipos {
   cfg: CrudCfg = {
     titulo: 'Equipos', subtitulo: 'Equipos del gimnasio, estado y mantenimiento', singular: 'equipo',
+    temaOscuro: true,
     ruta: '/admin/mantenimiento-equipos/equipos', paramBusqueda: 'texto', puedeEliminar: false,
     filtros: [{ param: 'estado', label: 'Estado', opciones: op('OPERATIVO', 'EN_MANTENIMIENTO', 'FUERA_DE_SERVICIO') }],
     campos: [
@@ -189,6 +193,7 @@ export class AdminEquipos {
 export class AdminMantenimiento {
   cfg: CrudCfg = {
     titulo: 'Mantenimiento', subtitulo: 'Programación de mantenimientos y asignación de técnicos', singular: 'mantenimiento',
+    temaOscuro: true,
     ruta: '/admin/mantenimiento-equipos/registros', puedeEditar: false,
     filtros: [{ param: 'estado', label: 'Estado', opciones: op('PENDIENTE', 'REALIZADO', 'CANCELADO') }],
     campos: [
@@ -217,6 +222,7 @@ export class AdminMantenimiento {
 export class AdminAerobicos {
   cfg: CrudCfg = {
     titulo: 'Aeróbicos', subtitulo: 'Clases, instructores, horarios y cupos', singular: 'clase',
+    temaOscuro: true,
     ruta: '/admin/aerobicos', puedeEliminar: false,
     campos: [
       { key: 'nombre', label: 'Nombre de la clase', tipo: 'text', requerido: true, max: 120 },

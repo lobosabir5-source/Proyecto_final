@@ -1,16 +1,29 @@
-<main class="min-h-screen bg-neutral-950 text-white font-sans relative overflow-hidden">
-  <div class="pointer-events-none absolute inset-0 overflow-hidden">
-    <div class="absolute -top-40 -left-40 w-130 h-130 bg-yellow-500/10 rounded-full blur-[130px]"></div>
-    <div class="absolute -bottom-40 -right-40 w-130 h-130 bg-yellow-500/10 rounded-full blur-[130px]"></div>
-  </div>
+<main class="relative min-h-screen text-white font-sans overflow-x-clip">
+  <app-home-fondo />
 
   <app-home-navbar [config]="configuracion" [nombre]="nombre()" [esCliente]="esCliente()" (logout)="cerrarSesion()" />
-  <app-home-hero [nombre]="nombre()" [esCliente]="esCliente()" [descripcion]="configuracion?.descripcion" [totalPlanes]="planes.length" />
-  <app-nosotros-section [config]="configuracion" />
-  <app-planes-section [planes]="planes" [cargando]="cargandoPlanes" [error]="errorPlanes" [esCliente]="esCliente()" [planActual]="planActual()" (reintentar)="cargarPlanes()" />
-  <app-promociones-section [promociones]="promociones" />
-  <app-galeria-section [config]="configuracion" />
-  <app-horarios-section [config]="configuracion" />
-  <app-ubicacion-section [direccion]="configuracion?.direccion" />
-  <app-contacto-section [config]="configuracion" />
+
+  <div class="relative z-10 pt-16">
+    <app-home-hero [nombre]="nombre()" [esCliente]="esCliente()" [descripcion]="configuracion?.descripcion" [totalPlanes]="planes.length" />
+    <app-nosotros-section [config]="configuracion" />
+    <app-planes-section [planes]="planes" [cargando]="cargandoPlanes" [error]="errorPlanes" [esCliente]="esCliente()" [planActual]="planActual()" (reintentar)="cargarPlanes()" />
+    <app-promociones-section [promociones]="promociones" />
+    <app-galeria-section [config]="configuracion" />
+
+    <div class="bg-neutral-950/80 backdrop-blur-sm border-y border-neutral-800">
+      <div class="max-w-6xl mx-auto grid lg:grid-cols-2 lg:divide-x divide-neutral-800">
+        <app-horarios-section [config]="configuracion" />
+        <app-ubicacion-section [direccion]="configuracion?.direccion" />
+      </div>
+    </div>
+
+    <app-contacto-section [config]="configuracion" />
+
+    <footer class="border-t border-neutral-800 bg-neutral-950 py-8 px-6">
+      <div class="max-w-6xl mx-auto flex flex-col sm:flex-row justify-between gap-2 text-xs text-neutral-500">
+        <p>© {{ anio }} {{ configuracion?.nombreComercial || "Gold's Gym Premium" }}</p>
+        <p>Todos los derechos reservados</p>
+      </div>
+    </footer>
+  </div>
 </main>

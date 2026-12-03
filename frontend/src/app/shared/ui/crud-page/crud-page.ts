@@ -25,6 +25,7 @@ export interface AccionCfg {
 }
 export interface CrudCfg {
   titulo: string; subtitulo: string; singular: string; ruta: string;
+  temaOscuro?: boolean;
   paramBusqueda?: string;
   filtros?: { param: string; label: string; opciones: { valor: string; etiqueta: string }[] }[];
   campos: CampoCfg[]; columnas: ColCfg[];
@@ -38,8 +39,59 @@ export interface CrudCfg {
   selector: 'app-crud-page',
   standalone: true,
   imports: [ReactiveFormsModule, Paginador],
+  styles: [`
+    .crud-page--dark {
+      color: #e5e5e5;
+    }
+
+    .crud-page--dark .bg-white {
+      background-color: #111;
+    }
+
+    .crud-page--dark .bg-slate-50 {
+      background-color: #1a1a1a;
+    }
+
+    .crud-page--dark .text-slate-900,
+    .crud-page--dark .text-slate-800 {
+      color: #f5f5f5;
+    }
+
+    .crud-page--dark .text-slate-700,
+    .crud-page--dark .text-slate-600,
+    .crud-page--dark .text-slate-500 {
+      color: #a3a3a3;
+    }
+
+    .crud-page--dark .border-slate-200,
+    .crud-page--dark .border-slate-300 {
+      border-color: #333;
+    }
+
+    .crud-page--dark .divide-slate-100 > :not(:first-child) {
+      border-color: #262626;
+    }
+
+    .crud-page--dark .bg-slate-100 {
+      background-color: #262626;
+      color: #e5e5e5;
+    }
+
+    .crud-page--dark input:not([type="checkbox"]),
+    .crud-page--dark select,
+    .crud-page--dark textarea {
+      border-color: #404040;
+      background-color: #0a0a0a;
+      color: #f5f5f5;
+    }
+
+    .crud-page--dark input::placeholder,
+    .crud-page--dark textarea::placeholder {
+      color: #737373;
+    }
+  `],
   template: `
-<section class="space-y-6">
+<section class="space-y-6" [class.crud-page--dark]="cfg().temaOscuro">
   <header class="flex flex-wrap items-center justify-between gap-4">
     <div>
       <h1 class="text-2xl font-bold text-slate-900">{{ cfg().titulo }}</h1>

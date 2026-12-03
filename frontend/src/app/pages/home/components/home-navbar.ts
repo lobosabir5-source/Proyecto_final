@@ -1,6 +1,7 @@
-import { Component, input, output, signal } from '@angular/core';
+import { Component, computed, input, output, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Configuracion } from '../../../services/configuracion.service';
+import { RedIcono, filtrarRedes } from './red-icono';
 
 const MENU_CLIENTE = [
   { seccion: 'Mi cuenta', items: [
@@ -25,41 +26,42 @@ const MENU_CLIENTE = [
 @Component({
   selector: 'app-home-navbar',
   standalone: true,
-  imports: [RouterLink],
-  host: { class: 'block' },
+  imports: [RouterLink, RedIcono],
+  host: { class: 'fixed top-0 inset-x-0 z-50 block' },
   template: `
-    <header class="relative z-20 flex items-center justify-between px-6 sm:px-8 py-6 border-b border-yellow-500/10">
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 bg-yellow-400 flex items-center justify-center shadow-[0_0_25px_rgba(250,204,21,0.4)]">
-          <span class="text-neutral-950 font-black text-xl">G</span>
-        </div>
-        <div>
-          <p class="font-bebas text-xl tracking-widest leading-none">{{ config()?.nombreComercial || "GOLD'S FITNESS" }}</p>
-          <p class="text-yellow-400 text-[9px] tracking-[0.3em] font-semibold">GIMNASIO PREMIUM</p>
-        </div>
-      </div>
+    <header class="flex items-center justify-between px-5 sm:px-8 h-16 bg-neutral-950/95 backdrop-blur border-b border-yellow-500/20 shadow-lg shadow-black/40">
+      <a href="#" class="flex items-center gap-3" aria-label="Gold's Gym Premium - Inicio">
+        <img src="/logo.jpeg" alt="Gold's Gym Premium" class="w-12 h-12 rounded-full object-cover" />
+        <span class="hidden sm:block font-bebas text-xl tracking-widest leading-none">
+          {{ config()?.nombreComercial || "GOLD'S GYM" }}
+        </span>
+      </a>
 
-      <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-neutral-300">
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-neutral-300">
         @for (l of links; track l.href) {
           <a [href]="l.href" class="hover:text-yellow-400 transition-colors">{{ l.texto }}</a>
         }
       </nav>
 
-      <div class="flex items-center gap-4">
-        @for (red of config()?.redesSociales ?? []; track red.id) {
-          <a [href]="red.url" target="_blank" rel="noopener noreferrer"
-             class="text-sm text-neutral-300 hover:text-yellow-400">{{ red.plataforma }}</a>
-        }
+      <div class="flex items-center gap-3">
+        <div class="hidden sm:flex items-center gap-3 pr-1">
+          @for (r of redes(); track r.id) {
+            <a [href]="r.url" target="_blank" rel="noopener noreferrer"
+               [attr.aria-label]="r.plataforma" [attr.title]="r.plataforma"
+               class="text-neutral-300 hover:text-yellow-400 transition-colors">
+              <app-red-icono [plataforma]="r.plataforma" [size]="20" />
+            </a>
+          }
+        </div>
 
         @if (esCliente()) {
           <div class="relative">
             <button type="button" (click)="abierto.set(!abierto())"
-              class="rounded-md border border-yellow-400 px-5 py-2.5 font-semibold text-yellow-400 hover:bg-yellow-400 hover:text-neutral-950 transition-colors">
-              👤 {{ nombre() }} {{ abierto() ? '▴' : '▾' }}
+              class="border border-yellow-400 px-4 py-2 text-sm font-semibold text-yellow-400 hover:bg-yellow-400 hover:text-neutral-950 transition-colors">
+              {{ nombre() }} {{ abierto() ? '▴' : '▾' }}
             </button>
-
             @if (abierto()) {
-              <div class="absolute right-0 mt-2 w-60 bg-neutral-900 border border-yellow-500/30 shadow-2xl">
+              <div class="absolute right-0 mt-2 w-60 max-h-[80vh] overflow-y-auto bg-neutral-900 border border-yellow-500/30 shadow-xl">
                 @for (g of menu; track g.seccion) {
                   <p class="px-4 pt-3 pb-1 text-[10px] tracking-[0.3em] text-yellow-400/70 uppercase">{{ g.seccion }}</p>
                   @for (i of g.items; track i.route) {
@@ -76,9 +78,9 @@ const MENU_CLIENTE = [
           </div>
         } @else {
           <a routerLink="/registro"
-             class="hidden sm:inline-flex rounded-md bg-yellow-400 px-6 py-2.5 font-semibold text-neutral-950 hover:bg-yellow-300 transition-colors">Registrarme</a>
+             class="hidden sm:inline-flex bg-yellow-400 px-5 py-2 text-sm font-semibold text-neutral-950 hover:bg-yellow-300 transition-colors">Registrarme</a>
           <a routerLink="/login"
-             class="rounded-md border border-yellow-400 px-6 py-2.5 font-semibold text-yellow-400 hover:bg-yellow-400 hover:text-neutral-950 transition-colors">Iniciar sesión</a>
+             class="border border-yellow-400 px-5 py-2 text-sm font-semibold text-yellow-400 hover:bg-yellow-400 hover:text-neutral-950 transition-colors">Iniciar sesión</a>
         }
       </div>
     </header>
@@ -92,6 +94,7 @@ export class HomeNavbar {
 
   abierto = signal(false);
   menu = MENU_CLIENTE;
+  redes = computed(() => filtrarRedes(this.config()?.redesSociales));
   links = [
     { href: '#nosotros', texto: 'Nosotros' },
     { href: '#planes', texto: 'Planes' },
