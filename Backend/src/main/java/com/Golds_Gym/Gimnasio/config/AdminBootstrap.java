@@ -1,5 +1,6 @@
 package com.Golds_Gym.Gimnasio.config;
 
+import com.Golds_Gym.Gimnasio.application.service.ValidadorCredenciales;
 import com.Golds_Gym.Gimnasio.domain.model.Rol;
 import com.Golds_Gym.Gimnasio.domain.model.Usuario;
 import com.Golds_Gym.Gimnasio.domain.repository.UsuarioRepository;
@@ -26,6 +27,8 @@ public class AdminBootstrap {
                 throw new IllegalStateException(
                         "Configura APP_ADMIN_USERNAME y una APP_ADMIN_PASSWORD de al menos 12 caracteres");
             }
+            // Debe pertenecer al lenguaje de contraseñas (8-32, letra inicial, mayús, minús, número y especial)
+            ValidadorCredenciales.validarPassword(password);
             if (!usuarioRepository.existsByUsuario(username.trim())) {
                 usuarioRepository.save(new Usuario(
                         username.trim(), passwordEncoder.encode(password), Rol.ADMIN));

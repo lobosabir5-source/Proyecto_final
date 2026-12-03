@@ -61,6 +61,9 @@ public class UsuarioAdminService {
                 && usuarioRepository.existsByUsuarioIgnoreCase(request.usuario())) {
             throw new IllegalArgumentException("Ese nombre de usuario ya está en uso");
         }
+        if (request.password() != null) {
+            ValidadorCredenciales.validarPassword(request.password());
+        }
 
         usuario.setUsuario(request.usuario());
         usuario.setRol(request.rol());

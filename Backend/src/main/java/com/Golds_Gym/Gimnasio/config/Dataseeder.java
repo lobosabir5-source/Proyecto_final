@@ -25,8 +25,8 @@ public class Dataseeder {
     @Bean
     public CommandLineRunner sembrarUsuarios(AuthService authService, UsuarioRepository usuarioRepository) {
         return args -> {
-            crearSiNoExiste(authService, usuarioRepository, "admin", "Admin1234", Rol.ADMIN);
-            crearSiNoExiste(authService, usuarioRepository, "recepcionista", "Recep1234", Rol.RECEPCIONISTA);
+            crearSiNoExiste(authService, usuarioRepository, "admin", "Admin@1234", Rol.ADMIN);
+            crearSiNoExiste(authService, usuarioRepository, "recepcionista", "Recep@1234", Rol.RECEPCIONISTA);
         };
     }
 
@@ -36,7 +36,7 @@ public class Dataseeder {
                                             ClienteRepository clienteRepository) {
         return args -> {
             var usuario = usuarioRepository.findByUsuario("cliente")
-                    .orElseGet(() -> authService.crearCuentaCliente("cliente", "Cliente1234"));
+                    .orElseGet(() -> authService.crearCuentaCliente("cliente", "Cliente@1234"));
             // Si el usuario ya existía pero sin perfil de cliente (no cuenta en el dashboard), se completa
             if (clienteRepository.findByUsuarioId(usuario.getId()).isPresent()) {
                 log.info("El cliente de prueba ya tiene perfil, no se crea de nuevo");

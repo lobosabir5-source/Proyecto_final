@@ -2,7 +2,6 @@ package com.Golds_Gym.Gimnasio.application.dto;
 
 import lombok.Getter;
 import lombok.Setter;
-import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Past;
@@ -19,18 +18,14 @@ public class RegistroRequest {
 	@NotBlank(message = "El usuario es obligatorio")
 	@Size(max = 80, message = "El usuario no puede superar 80 caracteres")
 	private String usuario;
+	// Reglas de contraseña y correo: ValidadorCredenciales (se aplican en AuthService)
 	@NotBlank(message = "La contraseña es obligatoria")
-	@Size(min = 8, max = 100, message = "La contraseña debe tener entre 8 y 100 caracteres")
-	@Pattern(regexp = "^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[^A-Za-z0-9\\s]).{8,100}$", message = "La contraseña debe incluir mayúscula, minúscula, número y símbolo")
 	private String password;
 	@NotBlank(message = "El nombre es obligatorio")
 	@Size(max = 120, message = "El nombre no puede superar 120 caracteres")
 	@Pattern(regexp = "^[\\p{L}][\\p{L} .'-]{1,119}$", message = "El nombre solo puede contener letras, espacios y guiones")
 	private String nombre;
 	@NotBlank(message = "El correo es obligatorio")
-	@Email(message = "El correo no tiene un formato válido")
-	@Pattern(regexp = "^[A-Za-z0-9._%+-]+@gmail\\.com$", message = "Ingresa una dirección @gmail.com válida")
-	@Size(max = 160, message = "El correo no puede superar 160 caracteres")
 	private String correo;
 	@NotBlank(message = "El teléfono es obligatorio")
 	@Pattern(regexp = "^[67][0-9]{7}$", message = "Ingresa solo los 8 dígitos de un celular boliviano que empiece con 6 o 7")
@@ -45,16 +40,11 @@ public class RegistroRequest {
 	public RegistroRequest() {
 	}
 
+	public void setUsuario(String usuario) { this.usuario = usuario == null ? null : usuario.trim(); }
 
-public void setUsuario(String usuario) { this.usuario = usuario == null ? null : usuario.trim(); }
+	public void setNombre(String nombre) { this.nombre = nombre == null ? null : nombre.trim(); }
 
+	public void setCorreo(String correo) { this.correo = correo == null ? null : correo.trim().toLowerCase(); }
 
-public void setNombre(String nombre) { this.nombre = nombre == null ? null : nombre.trim(); }
-
-public void setCorreo(String correo) { this.correo = correo == null ? null : correo.trim().toLowerCase(); }
-
-public void setTelefono(String telefono) { this.telefono = telefono == null ? null : telefono.trim(); }
-
-
-
+	public void setTelefono(String telefono) { this.telefono = telefono == null ? null : telefono.trim(); }
 }

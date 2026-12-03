@@ -95,6 +95,11 @@ public class AuthService {
     }
 
     private void validarDisponibilidadRegistro(RegistroRequest request) {
+        // 1) Gramática: correo y contraseña deben pertenecer al lenguaje antes de tocar la BD
+        ValidadorCredenciales.validarCorreo(request.getCorreo());
+        ValidadorCredenciales.validarPassword(request.getPassword());
+
+        // 2) Disponibilidad
         if (clienteRepository.existsByCorreo(request.getCorreo())) {
             throw new IllegalArgumentException("El correo ya está registrado");
         }
@@ -111,6 +116,12 @@ public class AuthService {
     }
 
     public AuthResponse iniciarSesion(LoginRequest request) {
+        // Login: primero se valida que la contraseña cumpla el estándar.
+        // NO -> mostrar error | SI -> comparar credenciales e iniciar sesión
+        if (!ValidadorCredenciales.passwordCumple(request.password())) {
+            throw new IllegalArgumentException("La contraseña no cumple con los estándares de seguridad");
+        }
+
         Authentication autenticacion;
         try {
             autenticacion = authenticationManager.authenticate(
@@ -177,8 +188,9 @@ public class AuthService {
     }
 
     private void validarDatos(String usuario, String password) {
-        if (usuario == null || usuario.isBlank() || password == null || password.length() < 8) {
-            throw new IllegalArgumentException("el usuario es obligatorio y la contraseña debe tener al menos 8 caracteres");
+        if (usuario == null || usuario.isBlank()) {
+            throw new IllegalArgumentException("el usuario es obligatorio");
         }
+        ValidadorCredenciales.validarPassword(password);
     }
 }

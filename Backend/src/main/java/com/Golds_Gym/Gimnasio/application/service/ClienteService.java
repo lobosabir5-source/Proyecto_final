@@ -39,6 +39,8 @@ public class ClienteService {
 
     @Transactional
     public ClienteRespuesta crear(CrearClienteRequest request) {
+        // Gramática del correo; la contraseña se valida en authService.crearCuentaCliente
+        ValidadorCredenciales.validarCorreo(request.getCorreo());
         if (clienteRepository.existsByCorreo(request.getCorreo())) {
             throw new IllegalArgumentException("El correo ya está registrado");
         }

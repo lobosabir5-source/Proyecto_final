@@ -10,7 +10,7 @@ public record CrearUsuarioRequest(
 		@Size(max = 80, message = "El usuario no puede superar 80 caracteres")
 		String usuario,
 		@NotBlank(message = "La contraseña es obligatoria")
-		@Size(min = 8, max = 100, message = "La contraseña debe tener entre 8 y 100 caracteres")
+		@Size(max = 100, message = "La contraseña es demasiado larga")
 		String password,
 		@NotNull(message = "El rol es obligatorio")
 		Rol rol) {
