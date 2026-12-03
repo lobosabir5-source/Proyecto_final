@@ -9,14 +9,17 @@ import { RedIcono, filtrarRedes, norm } from './red-icono';
   host: { class: 'block' },
   template: `
     <section id="contacto" class="px-6 py-24 max-w-6xl mx-auto scroll-mt-20 grid lg:grid-cols-2 gap-12 items-center">
+      <div class="flex items-center justify-center">
+        <img src="/hero/nosotros.jpeg" alt="Gold's Gym Premium" loading="lazy"
+             class="w-full max-w-md mix-blend-screen" />
+      </div>
+
       <div>
         <p class="flex items-center gap-3 text-yellow-400 text-xs tracking-[0.3em] font-semibold mb-4">
           <span class="w-8 h-px bg-yellow-400"></span>CONTACTO
         </p>
-        <h2 class="font-bebas text-5xl sm:text-6xl leading-none">Hablemos</h2>
-      </div>
+        <h2 class="font-bebas text-5xl sm:text-6xl leading-none mb-8">Hablemos</h2>
 
-      <div>
         @for (t of telefonos(); track t.id) {
           <a [href]="t.whatsapp ? whatsapp(t.numero) : 'tel:' + t.numero"
              [attr.target]="t.whatsapp ? '_blank' : null" rel="noopener noreferrer"

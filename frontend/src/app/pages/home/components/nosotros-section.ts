@@ -6,11 +6,10 @@ import { Configuracion } from '../../../services/configuracion.service';
   standalone: true,
   host: { class: 'block' },
   template: `
-    <section id="nosotros" class="px-6 py-24 max-w-6xl mx-auto scroll-mt-20 grid lg:grid-cols-2 gap-14 items-center">
-      <div class="relative aspect-4/5 max-h-140 overflow-hidden border border-neutral-800">
-        <img src="/hero/banner-2.jpeg" alt="Gold's Gym Premium" loading="lazy"
-             class="absolute inset-0 w-full h-full object-cover object-[18%_center]" />
-        <div class="absolute inset-0 bg-linear-to-t from-neutral-950/50 to-transparent"></div>
+    <section id="nosotros" class="px-6 py-24 max-w-6xl mx-auto scroll-mt-20 grid lg:grid-cols-2 gap-12 items-center">
+      <div class="flex items-center justify-center">
+        <img src="/hero/logo-grande.jpeg" alt="Gold's Gym Premium" loading="lazy"
+             class="w-full max-w-xl mix-blend-screen" />
       </div>
 
       <div>
