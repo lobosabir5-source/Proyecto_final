@@ -8,8 +8,10 @@ import org.slf4j.LoggerFactory;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.security.crypto.password.PasswordEncoder;
 
 import com.Golds_Gym.Gimnasio.application.service.AuthService;
+import com.Golds_Gym.Gimnasio.application.service.ValidadorCredenciales;
 import com.Golds_Gym.Gimnasio.domain.model.Cliente;
 import com.Golds_Gym.Gimnasio.domain.model.Plan;
 import com.Golds_Gym.Gimnasio.domain.model.Rol;
@@ -23,20 +25,26 @@ public class Dataseeder {
     private static final Logger log = LoggerFactory.getLogger(Dataseeder.class);
 
     @Bean
-    public CommandLineRunner sembrarUsuarios(AuthService authService, UsuarioRepository usuarioRepository) {
+    public CommandLineRunner sembrarUsuarios(AuthService authService, UsuarioRepository usuarioRepository,
+                                             PasswordEncoder passwordEncoder) {
         return args -> {
-            crearSiNoExiste(authService, usuarioRepository, "admin", "Admin@1234", Rol.ADMIN);
-            crearSiNoExiste(authService, usuarioRepository, "recepcionista", "Recep@1234", Rol.RECEPCIONISTA);
+            crearOActualizar(authService, usuarioRepository, passwordEncoder, "admin", "Admin@1234", Rol.ADMIN);
+            crearOActualizar(authService, usuarioRepository, passwordEncoder, "recepcionista", "Recep@1234", Rol.RECEPCIONISTA);
         };
     }
 
     @Bean
     public CommandLineRunner sembrarCliente(AuthService authService,
                                             UsuarioRepository usuarioRepository,
-                                            ClienteRepository clienteRepository) {
+                                            ClienteRepository clienteRepository,
+                                            PasswordEncoder passwordEncoder) {
         return args -> {
             var usuario = usuarioRepository.findByUsuario("cliente")
                     .orElseGet(() -> authService.crearCuentaCliente("cliente", "Cliente@1234"));
+            // Deja la contraseña de prueba actualizada aunque el usuario ya existiera
+            usuario.setPassword(passwordEncoder.encode("Cliente@1234"));
+            usuarioRepository.save(usuario);
+
             // Si el usuario ya existía pero sin perfil de cliente (no cuenta en el dashboard), se completa
             if (clienteRepository.findByUsuarioId(usuario.getId()).isPresent()) {
                 log.info("El cliente de prueba ya tiene perfil, no se crea de nuevo");
@@ -86,13 +94,20 @@ public class Dataseeder {
         return plan;
     }
 
-    private void crearSiNoExiste(AuthService authService, UsuarioRepository usuarioRepository,
-                                 String usuario, String password, Rol rol) {
-        if (!usuarioRepository.existsByUsuario(usuario)) {
+    private void crearOActualizar(AuthService authService, UsuarioRepository usuarioRepository,
+                                  PasswordEncoder passwordEncoder,
+                                  String usuario, String password, Rol rol) {
+        var existente = usuarioRepository.findByUsuario(usuario);
+        if (existente.isEmpty()) {
             authService.crearUsuario(usuario, password, rol);
             log.info("Usuario '{}' creado con rol {}", usuario, rol);
         } else {
-            log.info("El usuario '{}' ya existe, no se crea de nuevo", usuario);
+            ValidadorCredenciales.validarPassword(password);
+            var u = existente.get();
+            u.setPassword(passwordEncoder.encode(password));
+            u.setActivo(true);
+            usuarioRepository.save(u);
+            log.info("Usuario '{}' ya existía: contraseña restablecida", usuario);
         }
     }
 }

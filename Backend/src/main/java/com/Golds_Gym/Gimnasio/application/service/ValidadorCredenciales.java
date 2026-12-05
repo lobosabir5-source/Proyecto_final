@@ -11,8 +11,6 @@ public final class ValidadorCredenciales {
     private ValidadorCredenciales() {
     }
 
-    // ---------- API pública ----------
-
     public static void validarCorreo(String correo) {
         String error = errorCorreo(correo);
         if (error != null) {
@@ -31,7 +29,7 @@ public final class ValidadorCredenciales {
         return errorPassword(password) == null;
     }
 
-    // ---------- Reglas ----------
+
 
     public static String errorCorreo(String correo) {
         if (correo == null || correo.isBlank()) {
