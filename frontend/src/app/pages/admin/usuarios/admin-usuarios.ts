@@ -10,6 +10,8 @@ import { Pagina, UsuarioAdmin } from '../../../models/admin.models';
 import { AuthService, Rol } from '../../../services/auth.service';
 import { UsuarioService } from '../../../services/usuario.service';
 import { leerErrorApi } from '../../../utils/api-error';
+import { hoyIso } from '../../../utils/semana';
+import { FECHA_NAC_MIN, soloCelular } from '../../../utils/validaciones';
 
 interface FormularioUsuario {
   usuario: string;
@@ -37,7 +39,17 @@ export class AdminUsuarios implements OnInit {
   readonly rolesCreables: Rol[] = ['ADMIN', 'RECEPCIONISTA', 'CLIENTE'];
 
   /** Fecha máxima de nacimiento: hoy. */
-  readonly hoy = new Date().toISOString().split('T')[0];
+  readonly hoy = hoyIso();
+  /** Fecha mínima de nacimiento. */
+  readonly fechaMin = FECHA_NAC_MIN;
+
+  /** Mostrar u ocultar la contraseña en el formulario. */
+  mostrarPassword = false;
+
+  /** Celular boliviano: solo dígitos, máximo 8. */
+  alEscribirTelefono(v: string): void {
+    this.formulario.telefono = soloCelular(v);
+  }
 
   readonly pagina = signal<Pagina<UsuarioAdmin> | null>(null);
   readonly cargando = signal(false);
@@ -94,6 +106,7 @@ export class AdminUsuarios implements OnInit {
   abrirModal(): void {
     this.editando.set(null);
     this.formulario = this.formularioVacio();
+    this.mostrarPassword = false;
     this.errorFormulario.set('');
     this.camposError.set({});
     this.modalAbierto.set(true);
@@ -102,6 +115,7 @@ export class AdminUsuarios implements OnInit {
   abrirEdicion(usuario: UsuarioAdmin): void {
     this.editando.set(usuario);
     this.formulario = { ...this.formularioVacio(), usuario: usuario.usuario, rol: usuario.rol };
+    this.mostrarPassword = false;
     this.errorFormulario.set('');
     this.camposError.set({});
     this.modalAbierto.set(true);

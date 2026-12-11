@@ -45,7 +45,7 @@
               @else { <span class="campo-ayuda">Celular de Bolivia, solo los 8 dígitos.</span> }
             </label>
             <label class="campo">FECHA DE NACIMIENTO
-              <input name="fechaNacimiento" [(ngModel)]="registro.fechaNacimiento" required type="date" [max]="hoy" autocomplete="bday" />
+              <input name="fechaNacimiento" [(ngModel)]="registro.fechaNacimiento" required type="date" min="1900-01-01" [max]="hoy" autocomplete="bday" />
             </label>
             <label class="campo">CONTRASEÑA
               <span class="relative block"><input name="password" [(ngModel)]="registro.password" required minlength="8" maxlength="100" [type]="mostrarPassword ? 'text' : 'password'" autocomplete="new-password" placeholder="Crea una contraseña segura" class="pr-12" />

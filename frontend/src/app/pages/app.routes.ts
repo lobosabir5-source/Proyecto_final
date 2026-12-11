@@ -26,7 +26,6 @@ export const routes: Routes = [
       { path: 'membresias', loadComponent: () => import('../pages/admin/modulos/admin-modulos').then(m => m.AdminMembresias) },
       { path: 'pagos', loadComponent: () => import('../pages/admin/modulos/admin-modulos').then(m => m.AdminPagos) },
       { path: 'caja', loadComponent: () => import('../pages/admin/modulos/admin-modulos').then(m => m.AdminCaja) },
-      { path: 'secciones', loadComponent: () => import('../pages/admin/modulos/admin-modulos').then(m => m.AdminSecciones) },
       { path: 'personal', loadComponent: () => import('../pages/admin/modulos/admin-modulos').then(m => m.AdminPersonal) },
       { path: 'asistencia-personal', loadComponent: () => import('../pages/admin/modulos/admin-modulos').then(m => m.AdminAsistenciaPersonal) },
       { path: 'inventario', loadComponent: () => import('../pages/admin/modulos/admin-modulos').then(m => m.AdminInventario) },

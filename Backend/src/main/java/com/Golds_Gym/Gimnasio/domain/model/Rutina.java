@@ -1,5 +1,7 @@
 package com.Golds_Gym.Gimnasio.domain.model;
 
+import java.time.LocalDateTime;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
@@ -9,12 +11,9 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
-
 import lombok.Getter;
-import lombok.Setter;
 import lombok.NoArgsConstructor;
-
-import java.time.LocalDateTime;
+import lombok.Setter;
 
 @Getter
 @Setter
@@ -46,12 +45,12 @@ public class Rutina {
 
     @Column(nullable = false)
     private boolean activa = true;
-public Rutina(Cliente cliente, Usuario creadaPor, String nombre, String contenido) {
+
+    public Rutina(Cliente cliente, Usuario creadaPor, String nombre, String contenido) {
         this.cliente = cliente;
         this.creadaPor = creadaPor;
         this.nombre = nombre;
         this.contenido = contenido;
         this.fechaCreacion = LocalDateTime.now();
     }
-
 }

@@ -9,6 +9,8 @@ interface ItemMenu {
   icono: NombreIcono;
 }
 
+type Tema = 'oscuro' | 'claro';
+
 @Component({
   selector: 'app-admin-layout',
   imports: [RouterOutlet, RouterLink, RouterLinkActive, Icon],
@@ -31,19 +33,19 @@ export class AdminLayout {
     { ruta: '/admin/equipos', etiqueta: 'Equipos', icono: 'tag' },
     { ruta: '/admin/mantenimiento', etiqueta: 'Mantenimiento', icono: 'tag' },
     { ruta: '/admin/aerobicos', etiqueta: 'Aeróbicos', icono: 'tag' },
-    { ruta: '/admin/categorias-bar', etiqueta: 'Categorías del bar', icono: 'tag'},
-    { ruta: '/admin/productos-bar', etiqueta: 'Productos del bar', icono: 'tag'},
-    { ruta: '/admin/pedidos-bar', etiqueta: 'Pedidos del bar', icono: 'tag'},
+    { ruta: '/admin/categorias-bar', etiqueta: 'Categorías del bar', icono: 'tag' },
+    { ruta: '/admin/productos-bar', etiqueta: 'Productos del bar', icono: 'tag' },
+    { ruta: '/admin/pedidos-bar', etiqueta: 'Pedidos del bar', icono: 'tag' },
     { ruta: '/admin/pagos', etiqueta: 'Pagos', icono: 'tag' },
     { ruta: '/admin/caja', etiqueta: 'Caja', icono: 'tag' },
     { ruta: '/admin/investigacion', etiqueta: 'Investigación Operativa', icono: 'dashboard' },
     { ruta: '/admin/herramientas', etiqueta: 'Reportes y respaldos', icono: 'dashboard' },
-    { ruta: '/admin/secciones', etiqueta: 'Secciones del sitio', icono: 'dashboard' },
     { ruta: '/admin/configuracion', etiqueta: 'Configuración', icono: 'dashboard' },
-
   ];
 
   readonly menuAbierto = signal(this.esPantallaGrande());
+
+  readonly tema = signal<Tema>(this.temaGuardado());
 
   readonly inicial = computed(() =>
     (this.authService.nombreVisible() || '?').charAt(0).toUpperCase()
@@ -59,8 +61,21 @@ export class AdminLayout {
     }
   }
 
+  cambiarTema(tema: Tema): void {
+    this.tema.set(tema);
+    if (typeof localStorage !== 'undefined') {
+      localStorage.setItem('tema', tema);
+    }
+  }
+
   cerrarSesion(): void {
     this.authService.logout();
+  }
+
+  private temaGuardado(): Tema {
+    return typeof localStorage !== 'undefined' && localStorage.getItem('tema') === 'claro'
+      ? 'claro'
+      : 'oscuro';
   }
 
   private esPantallaGrande(): boolean {

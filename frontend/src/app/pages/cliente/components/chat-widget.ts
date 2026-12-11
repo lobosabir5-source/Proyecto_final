@@ -158,7 +158,6 @@ export class ChatWidgetComponent {
       } catch { }
     });
 
-   
     effect(() => {
       this.mensajes();
       this.escribiendo();
@@ -176,10 +175,18 @@ export class ChatWidgetComponent {
 
     this.agregar('user', pregunta);
     this.entrada.set('');
+
+    // "Guarda mi rutina": lo atiende el widget, no el bot
+    if (this.quiereGuardar(pregunta)) {
+      const r = this.ultimaRutina();
+      if (r) this.guardarRutina(r);
+      else this.agregar('bot', 'Aún no tengo una rutina para guardar. Dime tu objetivo, nivel y días por semana y te la preparo.');
+      return;
+    }
+
     this.escribiendo.set(true);
 
     try {
-      
       const res = await fetch(CHAT_WEBHOOK_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -208,7 +215,7 @@ export class ChatWidgetComponent {
   }
 
   nuevaConversacion(): void {
-    this.sessionId = crypto.randomUUID(); 
+    this.sessionId = crypto.randomUUID();
     this.saludar();
   }
 
@@ -232,9 +239,31 @@ export class ChatWidgetComponent {
     return contenido ? { nombre, contenido } : null;
   }
 
-  /** Respaldo: respuesta larga con líneas que empiezan por un día de la semana. */
+  /** Respaldo: respuesta larga con días de la semana o series x repeticiones. */
   private pareceRutina(t: string): boolean {
-    return t.length > 250 && /^[\s#*>_-]*(lunes|martes|mi[eé]rcoles|jueves|viernes|s[aá]bado|domingo)\b/im.test(t);
+    return t.length > 200 && (
+      /^[\s#*>_-]*(lunes|martes|mi[eé]rcoles|jueves|viernes|s[aá]bado|domingo)\b/im.test(t) ||
+      /\b\d+\s*[x×]\s*\d+/i.test(t)
+    );
+  }
+
+  /** Detecta "guarda mi rutina", "guárdala", etc. */
+  private quiereGuardar(t: string): boolean {
+    return t.length < 80 && /\bgu[aá]rd(a|ar|e|ala|ame|amela|alo)\b/i.test(t);
+  }
+
+  /** Busca la última respuesta del bot que sea una rutina. */
+  private ultimaRutina(): { nombre: string; contenido: string } | null {
+    const lista = this.mensajes();
+    for (let i = lista.length - 1; i >= 0; i--) {
+      const m = lista[i];
+      if (m.rol === 'bot' && this.pareceRutina(m.texto)) {
+        const nombre = (m.texto.match(/^\s*nombre\s*:\s*(.+)$/im)?.[1] ?? 'Rutina personalizada').trim().slice(0, 120);
+        const contenido = m.texto.replace(/^\s*nombre\s*:.*$/im, '').trim().slice(0, 10000);
+        return { nombre, contenido };
+      }
+    }
+    return null;
   }
 
   /** Guarda la rutina en la base de datos; Mis rutinas y el calendario se actualizan solos. */

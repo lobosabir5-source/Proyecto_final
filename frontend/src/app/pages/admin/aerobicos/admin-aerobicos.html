@@ -186,7 +186,9 @@
           <div class="field-row">
             <div class="field">
               <label class="field-label" for="cl-fecha">Fecha</label>
-              <input id="cl-fecha" type="date" class="field-input" formControlName="fecha" [class.field-input--invalid]="mensajeClase('fecha')" />
+              <input id="cl-fecha" type="date" class="field-input" formControlName="fecha"
+                     [attr.min]="editando() ? null : fechaMin" [attr.max]="editando() ? null : fechaMax"
+                     [class.field-input--invalid]="mensajeClase('fecha')" />
               @if (mensajeClase('fecha')) { <p class="field-error">{{ mensajeClase('fecha') }}</p> }
             </div>
             <div class="field">

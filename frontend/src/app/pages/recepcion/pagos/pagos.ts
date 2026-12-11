@@ -23,7 +23,6 @@ import { TablaDatos, FilaTabla, CeldaTabla, Columna } from '../components/tabla-
     <app-tabla-datos [columnas]="columnas" [vacia]="pagos().length === 0" mensajeVacio="Aún no hay pagos registrados.">
       @for (p of pagos(); track p.id) {
         <tr app-fila>
-          <td app-celda class="text-neutral-500">#{{ p.id }}</td>
           <td app-celda class="font-semibold">{{ p.cliente }}</td>
           <td app-celda class="text-neutral-400">{{ metodo(p.metodo) }}</td>
           <td app-celda class="text-neutral-400">{{ fecha(p.fechaPago) }}</td>
@@ -38,7 +37,7 @@ export class PagosComponent implements OnInit {
   private readonly pagosApi = inject(PagoRecepcionService);
 
   columnas: Columna[] = [
-    { titulo: '#' }, { titulo: 'Cliente' }, { titulo: 'Método' }, { titulo: 'Fecha' }, { titulo: 'Monto', derecha: true },
+   { titulo: 'Cliente' }, { titulo: 'Método' }, { titulo: 'Fecha' }, { titulo: 'Monto', derecha: true },
   ];
 
   private lista = signal<PagoMembresia[]>([]);

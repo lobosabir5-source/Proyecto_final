@@ -1,0 +1,485 @@
+/* =====================================================
+   MODO CLARO — Champán y oro
+   Misma paleta que el modo negro: negro cálido + dorado,
+   con líneas finas doradas y sombras suaves.
+   ===================================================== */
+
+html .shell[data-tema=claro] {
+  --ink: #17140a;
+  --ink-2: #34301f;
+  --muted: #6e6647;
+  --gold: #facc15;
+  --gold-metal: #b8921a;
+  --gold-line: rgba(160, 124, 18, .38);
+  --gold-faint: rgba(160, 124, 18, .2);
+  --gold-soft: #f8efcf;
+  --paper: #fffdf7;
+  --shadow: 0 1px 2px rgba(60,44,0,.06), 0 12px 28px -16px rgba(90,66,0,.35);
+
+  background: linear-gradient(180deg, #f7f0d9 0%, #efe3bb 100%);
+  background-attachment: fixed;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+/* ---------- HEADER ---------- */
+.shell[data-tema=claro] .topbar {
+  background: var(--paper);
+  border-bottom: 1px solid var(--gold-line);
+  box-shadow: 0 8px 20px -14px rgba(90,66,0,.45);
+}
+.shell[data-tema=claro] .topbar__logo { box-shadow: 0 0 0 1px var(--gold-metal); font-weight: 800; }
+.shell[data-tema=claro] .topbar__name { color: var(--ink); font-weight: 700; }
+.shell[data-tema=claro] .topbar__tag { color: var(--gold-metal); font-weight: 700; }
+.shell[data-tema=claro] .topbar__user { color: var(--muted); font-weight: 500; }
+.shell[data-tema=claro] .topbar__user strong { color: var(--ink); font-weight: 700; }
+
+.shell[data-tema=claro] .tema-switch { border: 1px solid var(--gold-line); background: #fff; }
+.shell[data-tema=claro] .tema-switch button { color: var(--muted); font-weight: 600; }
+.shell[data-tema=claro] .tema-switch button.activo { background: var(--ink); color: var(--gold); }
+
+.shell[data-tema=claro] .topbar__logout {
+  background: linear-gradient(180deg, #fde047, #facc15);
+  border: 1px solid var(--gold-metal);
+  color: var(--ink);
+  font-weight: 800;
+  box-shadow: 0 6px 14px -8px rgba(120,90,0,.7), inset 0 1px 0 rgba(255,255,255,.6);
+}
+.shell[data-tema=claro] .topbar__logout:hover {
+  background: linear-gradient(180deg, #fef08a, #fde047);
+  box-shadow: 0 8px 18px -8px rgba(120,90,0,.8), inset 0 1px 0 rgba(255,255,255,.7);
+  transform: translateY(-1px);
+}
+
+/* ---------- SIDEBAR ---------- */
+.shell[data-tema=claro] .sidebar {
+  background: var(--paper);
+  color: var(--ink-2);
+  border-right: 1px solid var(--gold-line);
+}
+.shell[data-tema=claro] .sidebar__profile { background: var(--paper); border-bottom: 1px solid var(--gold-line); }
+.shell[data-tema=claro] .sidebar__avatar { background: var(--gold); color: var(--ink); box-shadow: 0 0 0 1px var(--gold-metal); font-weight: 800; }
+.shell[data-tema=claro] .sidebar__user { color: var(--ink); font-weight: 700; }
+.shell[data-tema=claro] .sidebar__role,
+.shell[data-tema=claro] .sidebar__label { color: var(--gold-metal); font-weight: 700; }
+.shell[data-tema=claro] .sidebar__toggle { background: #fff; border: 1px solid var(--gold-line); color: var(--ink); }
+.shell[data-tema=claro] .sidebar__toggle:hover { background: var(--gold-soft); border-color: var(--gold-metal); }
+
+.shell[data-tema=claro] .nav-link { color: var(--ink-2); font-weight: 500; }
+.shell[data-tema=claro] .nav-link:hover { background: var(--gold-soft); color: var(--ink); }
+.shell[data-tema=claro] .nav-link--active,
+.shell[data-tema=claro] .nav-link--active:hover {
+  background: var(--ink);
+  color: var(--gold);
+  font-weight: 700;
+  border-left-color: var(--gold);
+}
+
+/* ---------- TIPOGRAFÍA / PÁGINAS ---------- */
+.shell[data-tema=claro] .page { color: var(--ink); }
+.shell[data-tema=claro] .page-title { color: var(--ink); font-weight: 800; }
+.shell[data-tema=claro] .page-subtitle { color: var(--muted); font-weight: 500; }
+
+/* ---------- PANELES ---------- */
+.shell[data-tema=claro] .panel {
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--gold-line);
+  box-shadow: var(--shadow);
+}
+.shell[data-tema=claro] .panel-header { border-bottom: 1px solid var(--gold-faint); }
+.shell[data-tema=claro] .panel-footer { border-top: 1px solid var(--gold-faint); color: var(--muted); }
+.shell[data-tema=claro] .panel-title { color: var(--ink); font-weight: 700; }
+.shell[data-tema=claro] .panel-link { color: var(--gold-metal); font-weight: 700; }
+.shell[data-tema=claro] .panel-link:hover { color: var(--ink); }
+.shell[data-tema=claro] .panel-body { color: var(--ink-2); }
+
+/* ---------- BOTONES ---------- */
+.shell[data-tema=claro] .btn-primary {
+  background: linear-gradient(180deg, #fde047, #facc15);
+  border: 1px solid var(--gold-metal);
+  color: var(--ink);
+  font-weight: 700;
+  box-shadow: 0 6px 14px -8px rgba(120,90,0,.7), inset 0 1px 0 rgba(255,255,255,.6);
+}
+.shell[data-tema=claro] .btn-primary:hover { background: linear-gradient(180deg, #fef08a, #fde047); transform: translateY(-1px); }
+.shell[data-tema=claro] .btn-secondary { background: #fff; border: 1px solid var(--gold-line); color: var(--ink); font-weight: 600; }
+.shell[data-tema=claro] .btn-secondary:hover { background: var(--gold-soft); border-color: var(--gold-metal); color: var(--ink); }
+.shell[data-tema=claro] .btn-danger { background: #fbe7e3; border: 1px solid #c8776b; color: #7a1d12; font-weight: 600; }
+.shell[data-tema=claro] .btn-success { background: #f6edc2; border: 1px solid var(--gold-metal); color: #5c4400; font-weight: 600; }
+
+/* ---------- FORMULARIOS ---------- */
+.shell[data-tema=claro] .field-label { color: var(--ink-2); font-weight: 700; }
+.shell[data-tema=claro] .field-input {
+  background: #fff;
+  border: 1px solid rgba(110, 100, 60, .45);
+  color: var(--ink);
+  font-weight: 500;
+}
+.shell[data-tema=claro] .field-input:focus { border-color: var(--gold-metal); box-shadow: 0 0 0 3px rgba(250,204,21,.4); }
+.shell[data-tema=claro] .field-input::placeholder { color: #9a916f; }
+.shell[data-tema=claro] .field-hint { color: var(--muted); }
+.shell[data-tema=claro] .field-check { color: var(--ink-2); font-weight: 500; }
+.shell[data-tema=claro] input,
+.shell[data-tema=claro] select,
+.shell[data-tema=claro] textarea { color: var(--ink); font-weight: 500; }
+
+/* ---------- TABLAS: cabecera negra con letras doradas ---------- */
+.shell[data-tema=claro] .table th,
+.shell[data-tema=claro] thead th {
+  background: var(--ink) !important;
+  color: var(--gold) !important;
+  font-weight: 700;
+  letter-spacing: .08em;
+  border-bottom: 1px solid var(--gold-metal);
+}
+.shell[data-tema=claro] .table td { color: var(--ink-2); font-weight: 500; border-bottom: 1px solid var(--gold-faint); }
+.shell[data-tema=claro] .table tbody tr:hover { background: var(--gold-soft); }
+.shell[data-tema=claro] .cell-muted,
+.shell[data-tema=claro] .empty-state { color: var(--muted); font-weight: 500; }
+
+/* ---------- BADGES / ALERTAS ---------- */
+.shell[data-tema=claro] .badge,
+.shell[data-tema=claro] .badge-muted {
+  background: var(--gold-soft);
+  border: 1px solid var(--gold-metal);
+  color: #5c4400;
+  font-weight: 700;
+}
+.shell[data-tema=claro] .alert-success { background: #f6edc2; border: 1px solid var(--gold-metal); color: #5c4400; font-weight: 600; }
+.shell[data-tema=claro] .alert-error { background: #fbe7e3; border: 1px solid #c8776b; color: #7a1d12; font-weight: 600; }
+
+/* ---------- MODALES ---------- */
+.shell[data-tema=claro] .modal-backdrop { background: rgba(23,20,10,.55); }
+.shell[data-tema=claro] .modal,
+.shell[data-tema=claro] .modal-footer { background: var(--paper); color: var(--ink); border-color: var(--gold-line); }
+.shell[data-tema=claro] .modal { border: 1px solid var(--gold-line); box-shadow: 0 30px 60px -20px rgba(60,44,0,.55); }
+.shell[data-tema=claro] .modal-title { color: var(--ink); font-weight: 800; }
+.shell[data-tema=claro] .modal-close { color: var(--ink-2); }
+.shell[data-tema=claro] .modal-close:hover { background: var(--gold-soft); color: var(--ink); }
+
+/* ---------- DASHBOARD ---------- */
+.shell[data-tema=claro] .stat-card {
+  background-color: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--gold-line);
+  box-shadow: var(--shadow);
+}
+.shell[data-tema=claro] .stat-card:hover { background-color: #fff; border-color: var(--gold-metal); }
+.shell[data-tema=claro] .stat-card__title { color: var(--ink-2); font-weight: 700; }
+.shell[data-tema=claro] .stat-card__icon { color: var(--gold-metal); }
+.shell[data-tema=claro] .stat-card__value { color: var(--ink); font-weight: 800; }
+.shell[data-tema=claro] .stat-card__bar { background-color: var(--gold-metal); opacity: .55; }
+.shell[data-tema=claro] .stat-card__detail { color: var(--muted); font-weight: 500; }
+
+.shell[data-tema=claro] .goal__name { color: var(--ink-2); font-weight: 600; }
+.shell[data-tema=claro] .goal__value,
+.shell[data-tema=claro] .donut__value,
+.shell[data-tema=claro] .today__value { color: var(--ink); font-weight: 800; }
+.shell[data-tema=claro] .goal__track { background: #eadfb9; }
+.shell[data-tema=claro] .goal__fill { background: linear-gradient(90deg, #facc15, #e0b01a); }
+.shell[data-tema=claro] .goal__meta,
+.shell[data-tema=claro] .donut__label,
+.shell[data-tema=claro] .today__label,
+.shell[data-tema=claro] .people__role { color: var(--muted); font-weight: 500; }
+.shell[data-tema=claro] .donut__center { background: var(--paper); }
+.shell[data-tema=claro] .legend { color: var(--ink-2); font-weight: 500; }
+.shell[data-tema=claro] .dot--gray { background: #a39a78; }
+.shell[data-tema=claro] .people,
+.shell[data-tema=claro] .people__item { border-color: var(--gold-faint); }
+.shell[data-tema=claro] .people__avatar { background: var(--gold); border: 1px solid var(--gold-metal); color: var(--ink); font-weight: 700; }
+.shell[data-tema=claro] .people__name { color: var(--ink); font-weight: 600; }
+
+/* =====================================================
+   CLASES TAILWIND (Clientes, recepción, etc.)
+   ===================================================== */
+.shell[data-tema=claro] .bg-neutral-950 {
+  background-color: transparent;
+  color: var(--ink);
+  padding: 0;
+  overflow: visible;
+}
+
+.shell[data-tema=claro] .bg-\[\#111\],
+.shell[data-tema=claro] .bg-\[\#0d0d0d\] { background-color: var(--paper); box-shadow: var(--shadow); }
+.shell[data-tema=claro] .bg-neutral-900 { background-color: #fff; }
+.shell[data-tema=claro] .bg-yellow-400\/5 { background-color: var(--gold-soft); }
+.shell[data-tema=claro] .bg-black\/70 { background-color: rgba(23,20,10,.55); }
+.shell[data-tema=claro] .bg-black\/30 { background-color: rgba(23,20,10,.08); }
+
+.shell[data-tema=claro] .border-yellow-500\/20,
+.shell[data-tema=claro] .border-yellow-500\/30,
+.shell[data-tema=claro] .border-yellow-500\/40,
+.shell[data-tema=claro] .border-yellow-500\/50,
+.shell[data-tema=claro] .border-neutral-600,
+.shell[data-tema=claro] .border-neutral-700,
+.shell[data-tema=claro] .border-neutral-800,
+.shell[data-tema=claro] .border-white\/10 { border-color: var(--gold-line); }
+.shell[data-tema=claro] .border-white\/5 { border-color: var(--gold-faint); }
+
+.shell[data-tema=claro] .text-neutral-200,
+.shell[data-tema=claro] .text-neutral-300 { color: var(--ink-2); font-weight: 600; }
+.shell[data-tema=claro] .text-neutral-400 { color: #4f4930; font-weight: 500; }
+.shell[data-tema=claro] .text-neutral-500 { color: var(--muted); font-weight: 600; }
+.shell[data-tema=claro] .text-neutral-600 { color: #7a7252; font-weight: 500; }
+
+/* Dorados: negro cálido, peso medio */
+.shell[data-tema=claro] .text-yellow-100,
+.shell[data-tema=claro] .text-yellow-200,
+.shell[data-tema=claro] .text-yellow-300,
+.shell[data-tema=claro] .text-yellow-400,
+.shell[data-tema=claro] .text-yellow-400\/80 { color: var(--ink); font-weight: 700; }
+.shell[data-tema=claro] .hover\:text-yellow-300:hover,
+.shell[data-tema=claro] .hover\:text-yellow-400:hover,
+.shell[data-tema=claro] .hover\:text-black:hover { color: var(--ink); }
+
+/* Cabecera de tabla Tailwind */
+.shell[data-tema=claro] .text-yellow-400\/80 { background-color: var(--ink); color: var(--gold); }
+.shell[data-tema=claro] .hover\:bg-yellow-400\/5:hover { background-color: var(--gold-soft); }
+.shell[data-tema=claro] .hover\:bg-white\/10:hover { background-color: var(--gold-soft); }
+
+.shell[data-tema=claro] .bg-yellow-400\/10 { background-color: var(--gold); color: var(--ink); }
+
+.shell[data-tema=claro] .bg-yellow-400 {
+  border: 1px solid var(--gold-metal);
+  color: var(--ink);
+  font-weight: 700;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.55);
+}
+
+.shell[data-tema=claro] .placeholder\:text-neutral-600::placeholder { color: #9a916f; }
+
+/* Estados */
+.shell[data-tema=claro] .text-red-100,
+.shell[data-tema=claro] .text-red-300,
+.shell[data-tema=claro] .text-red-400 { color: #9b2c1f; font-weight: 700; }
+.shell[data-tema=claro] .text-emerald-200,
+.shell[data-tema=claro] .text-emerald-300,
+.shell[data-tema=claro] .text-green-200,
+.shell[data-tema=claro] .text-green-300 { color: #1f6b4a; font-weight: 700; }
+.shell[data-tema=claro] .bg-emerald-950\/40 { background-color: #e1f1e6; }
+.shell[data-tema=claro] .bg-red-950\/40 { background-color: #fbe7e3; }
+.shell[data-tema=claro] .text-blue-200,
+.shell[data-tema=claro] .text-blue-300 { color: #1b3a66; font-weight: 700; }
+.shell[data-tema=claro] .text-orange-200,
+.shell[data-tema=claro] .text-orange-300 { color: #7c2d12; font-weight: 700; }
+
+/* Severidad (dashboard) */
+.shell[data-tema=claro] .bg-red-500\/10 { background-color: #fbdcd7; }
+.shell[data-tema=claro] .bg-amber-500\/10 { background-color: #fbe9a8; }
+.shell[data-tema=claro] .bg-sky-500\/10 { background-color: #d7e6f7; }
+.shell[data-tema=claro] .bg-neutral-800\/60 { background-color: #ece5cc; }
+.shell[data-tema=claro] .border-red-500\/50 { border-color: #c8776b; }
+.shell[data-tema=claro] .border-amber-500\/50 { border-color: var(--gold-metal); }
+.shell[data-tema=claro] .border-sky-500\/50 { border-color: #6a97c9; }
+.shell[data-tema=claro] .text-red-200 { color: #7a1d12; font-weight: 700; }
+.shell[data-tema=claro] .text-amber-200,
+.shell[data-tema=claro] .text-amber-300 { color: #5c4400; font-weight: 700; }
+.shell[data-tema=claro] .text-sky-200,
+.shell[data-tema=claro] .text-sky-300 { color: #1b3a66; font-weight: 700; }
+
+.shell[data-tema=claro] .border-yellow-500\/40.bg-yellow-400\/5 {
+  background-color: #fbf1c9;
+  border: 1px solid var(--gold-metal);
+  box-shadow: var(--shadow);
+}
+.shell[data-tema=claro] .whitespace-pre-line { color: var(--ink); font-weight: 500; }
+
+/* =====================================================
+   PÁGINAS CRUD (Mantenimiento, Personal, Planes, etc.)
+   ===================================================== */
+.shell[data-tema=claro] .bg-white { background-color: var(--paper); box-shadow: var(--shadow); }
+.shell[data-tema=claro] .border-slate-200,
+.shell[data-tema=claro] .border-slate-300 { border-color: var(--gold-line); }
+.shell[data-tema=claro] .divide-slate-100 > :not(:first-child) { border-color: var(--gold-faint); }
+.shell[data-tema=claro] .text-slate-900 { color: var(--ink); font-weight: 800; }
+.shell[data-tema=claro] .text-slate-800,
+.shell[data-tema=claro] .text-slate-700 { color: var(--ink-2); font-weight: 600; }
+.shell[data-tema=claro] .text-slate-600,
+.shell[data-tema=claro] .text-slate-500 { color: var(--muted); font-weight: 600; }
+.shell[data-tema=claro] .bg-slate-50 { background-color: var(--ink); color: var(--gold); }
+
+/* Botones de acción de filas (Completar, Cancelar, Editar...) */
+.shell[data-tema=claro] .bg-blue-50 { background-color: #fff; border: 1px solid var(--gold-line); }
+.shell[data-tema=claro] .text-blue-700 { color: var(--ink); font-weight: 700; }
+.shell[data-tema=claro] .bg-red-50 { background-color: #fbe7e3; border: 1px solid #c8776b; }
+.shell[data-tema=claro] .text-red-700 { color: #7a1d12; font-weight: 700; }
+.shell[data-tema=claro] .bg-yellow-50,
+.shell[data-tema=claro] .bg-amber-50 { background-color: #f6edc2; border: 1px solid var(--gold-metal); }
+.shell[data-tema=claro] .text-yellow-700,
+.shell[data-tema=claro] .text-yellow-800,
+.shell[data-tema=claro] .text-amber-700,
+.shell[data-tema=claro] .text-amber-800 { color: #5c4400; font-weight: 700; }
+.shell[data-tema=claro] .bg-green-50 { background-color: #e1f1e6; border: 1px solid #5fa383; }
+.shell[data-tema=claro] .text-green-700,
+.shell[data-tema=claro] .text-green-800 { color: #1f6b4a; font-weight: 700; }
+.shell[data-tema=claro] .border-green-200 { border-color: #5fa383; }
+.shell[data-tema=claro] .border-red-200 { border-color: #c8776b; }
+
+/* Paginación */
+.shell[data-tema=claro] nav[aria-label="Paginación"] button {
+  background: #fff;
+  border: 1px solid var(--gold-line);
+  color: var(--ink);
+  font-weight: 600;
+}
+.shell[data-tema=claro] nav[aria-label="Paginación"] button:hover:not(:disabled) {
+  background: var(--gold-soft);
+  border-color: var(--gold-metal);
+}
+.shell[data-tema=claro] nav[aria-label="Paginación"] button:disabled { opacity: .5; }
+
+/* Páginas CRUD con tema oscuro propio: forzar claro */
+.shell[data-tema=claro] .crud-page--dark.crud-page--dark { color: var(--ink); }
+.shell[data-tema=claro] .crud-page--dark.crud-page--dark .bg-white { background-color: var(--paper); }
+.shell[data-tema=claro] .crud-page--dark.crud-page--dark .bg-slate-50 { background-color: var(--ink); color: var(--gold); }
+.shell[data-tema=claro] .crud-page--dark.crud-page--dark .bg-slate-100 { background-color: var(--gold-soft); color: var(--ink); }
+.shell[data-tema=claro] .crud-page--dark.crud-page--dark .text-slate-900,
+.shell[data-tema=claro] .crud-page--dark.crud-page--dark .text-slate-800 { color: var(--ink); }
+.shell[data-tema=claro] .crud-page--dark.crud-page--dark .text-slate-700,
+.shell[data-tema=claro] .crud-page--dark.crud-page--dark .text-slate-600,
+.shell[data-tema=claro] .crud-page--dark.crud-page--dark .text-slate-500 { color: var(--muted); }
+.shell[data-tema=claro] .crud-page--dark.crud-page--dark .border-slate-200,
+.shell[data-tema=claro] .crud-page--dark.crud-page--dark .border-slate-300 { border-color: var(--gold-line); }
+.shell[data-tema=claro] .crud-page--dark.crud-page--dark .divide-slate-100 > :not(:first-child) { border-color: var(--gold-faint); }
+.shell[data-tema=claro] .crud-page--dark.crud-page--dark input:not([type="checkbox"]),
+.shell[data-tema=claro] .crud-page--dark.crud-page--dark select,
+.shell[data-tema=claro] .crud-page--dark.crud-page--dark textarea {
+  background-color: #fff;
+  border-color: rgba(110, 100, 60, .45);
+  color: var(--ink);
+}
+.shell[data-tema=claro] .crud-page--dark.crud-page--dark input::placeholder,
+.shell[data-tema=claro] .crud-page--dark.crud-page--dark textarea::placeholder { color: #9a916f; }
+/* =====================================================
+   FIXES: Investigación, Herramientas, Configuración
+   ===================================================== */
+
+/* Los componentes fijaban color claro en su :host → forzar texto oscuro */
+html .shell[data-tema=claro] .workspace__content > :not(router-outlet) { color: var(--ink); }
+
+/* ---------- INVESTIGACIÓN OPERATIVA ---------- */
+html .shell[data-tema=claro] .bg-black,
+html .shell[data-tema=claro] .bg-slate-950 {
+  background-color: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--gold-line);
+  box-shadow: var(--shadow);
+}
+html .shell[data-tema=claro] .bg-black label,
+html .shell[data-tema=claro] .bg-black .text-sm { color: var(--ink-2); font-weight: 700; }
+html .shell[data-tema=claro] .bg-black input,
+html .shell[data-tema=claro] .bg-black select {
+  background: #fff;
+  color: var(--ink);
+  border: 1px solid rgba(110, 100, 60, .45);
+}
+
+/* ---------- HERRAMIENTAS ADMINISTRATIVAS ---------- */
+html .shell[data-tema=claro] .workspace__content app-admin-herramientas .tools > h1 { color: var(--ink); font-weight: 800; }
+html .shell[data-tema=claro] .workspace__content app-admin-herramientas .tools > p { color: var(--muted); }
+html .shell[data-tema=claro] .workspace__content app-admin-herramientas .panel {
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--gold-line);
+  box-shadow: var(--shadow);
+}
+html .shell[data-tema=claro] .workspace__content app-admin-herramientas .panel:hover {
+  background: #fff;
+  border-color: var(--gold-metal);
+}
+html .shell[data-tema=claro] .workspace__content app-admin-herramientas .panel h2 {
+  color: var(--ink);
+  font-weight: 800;
+  border-bottom: 1px solid var(--gold-faint);
+}
+html .shell[data-tema=claro] .workspace__content app-admin-herramientas .panel > p { color: var(--muted); }
+html .shell[data-tema=claro] .workspace__content app-admin-herramientas .panel ul li,
+html .shell[data-tema=claro] .workspace__content app-admin-herramientas .panel ul li span {
+  color: var(--ink-2);
+  border-color: var(--gold-faint);
+}
+html .shell[data-tema=claro] .workspace__content app-admin-herramientas .tools button {
+  background: linear-gradient(180deg, #fde047, #facc15);
+  border: 1px solid var(--gold-metal);
+  color: var(--ink);
+  font-weight: 700;
+}
+html .shell[data-tema=claro] .workspace__content app-admin-herramientas .tools button:hover:not(:disabled) {
+  background: linear-gradient(180deg, #fef08a, #fde047);
+}
+html .shell[data-tema=claro] .workspace__content app-admin-herramientas .tools button.secondary {
+  background: #fff;
+  border: 1px solid var(--gold-line);
+  color: var(--ink);
+}
+html .shell[data-tema=claro] .workspace__content app-admin-herramientas .tools button.secondary:hover:not(:disabled) {
+  background: var(--gold-soft);
+  border-color: var(--gold-metal);
+  color: var(--ink);
+}
+html .shell[data-tema=claro] .workspace__content app-admin-herramientas .logs-contenido {
+  background: #f6efd6;
+  color: var(--ink-2);
+  border: 1px solid var(--gold-line);
+}
+html .shell[data-tema=claro] .workspace__content app-admin-herramientas .error {
+  background: #fbe7e3; border: 1px solid #c8776b; color: #7a1d12 !important;
+}
+html .shell[data-tema=claro] .workspace__content app-admin-herramientas .success {
+  background: #f6edc2; border: 1px solid var(--gold-metal); color: #5c4400 !important;
+}
+
+/* ---------- CONFIGURACIÓN ---------- */
+html .shell[data-tema=claro] .workspace__content app-admin-configuracion h1 { color: var(--ink); font-weight: 800; }
+html .shell[data-tema=claro] .workspace__content app-admin-configuracion h2 { color: var(--ink); font-weight: 800; }
+html .shell[data-tema=claro] .workspace__content app-admin-configuracion p { color: var(--muted); }
+html .shell[data-tema=claro] .workspace__content app-admin-configuracion label { color: var(--ink-2); font-weight: 700; }
+
+html .shell[data-tema=claro] .workspace__content app-admin-configuracion section > div,
+html .shell[data-tema=claro] .workspace__content app-admin-configuracion form,
+html .shell[data-tema=claro] .workspace__content app-admin-configuracion .panel {
+  background: var(--paper);
+  border: 1px solid var(--gold-line);
+  box-shadow: var(--shadow);
+}
+html .shell[data-tema=claro] .workspace__content app-admin-configuracion section h2 {
+  border-bottom: 1px solid var(--gold-faint);
+}
+
+html .shell[data-tema=claro] .workspace__content app-admin-configuracion input:not([type="color"]),
+html .shell[data-tema=claro] .workspace__content app-admin-configuracion select,
+html .shell[data-tema=claro] .workspace__content app-admin-configuracion textarea {
+  background: #fff;
+  color: var(--ink);
+  border: 1px solid rgba(110, 100, 60, .45);
+}
+html .shell[data-tema=claro] .workspace__content app-admin-configuracion input:focus,
+html .shell[data-tema=claro] .workspace__content app-admin-configuracion select:focus,
+html .shell[data-tema=claro] .workspace__content app-admin-configuracion textarea:focus {
+  background: #fff;
+  border-color: var(--gold-metal);
+  box-shadow: 0 0 0 3px rgba(250,204,21,.4);
+}
+html .shell[data-tema=claro] .workspace__content app-admin-configuracion input::placeholder,
+html .shell[data-tema=claro] .workspace__content app-admin-configuracion textarea::placeholder { color: #9a916f; }
+html .shell[data-tema=claro] .workspace__content app-admin-configuracion input[type="color"] {
+  background: #fff;
+  border: 1px solid rgba(110, 100, 60, .45);
+}
+
+html .shell[data-tema=claro] .workspace__content app-admin-configuracion button {
+  background: linear-gradient(180deg, #fde047, #facc15);
+  border: 1px solid var(--gold-metal);
+  color: var(--ink);
+  font-weight: 700;
+}
+html .shell[data-tema=claro] .workspace__content app-admin-configuracion button:hover {
+  background: linear-gradient(180deg, #fef08a, #fde047);
+}
+html .shell[data-tema=claro] .workspace__content app-admin-configuracion [role="alert"] {
+  background: #fbe7e3; border: 1px solid #c8776b; color: #7a1d12;
+}
+html .shell[data-tema=claro] .workspace__content app-admin-configuracion [role="status"] {
+  background: #f6edc2; border: 1px solid var(--gold-metal); color: #5c4400;
+}

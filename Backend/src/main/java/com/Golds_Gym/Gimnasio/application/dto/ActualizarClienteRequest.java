@@ -26,26 +26,21 @@ public class ActualizarClienteRequest {
     private String telefono;
     @NotNull(message = "La fecha de nacimiento es obligatoria")
     @Past(message = "La fecha de nacimiento debe ser anterior a hoy")
+    @FechaNacimientoValida
     private LocalDate fechaNacimiento;
 
     public ActualizarClienteRequest() {
     }
 
-
-public void setNombre(String nombre) {
+    public void setNombre(String nombre) {
         this.nombre = nombre == null ? null : nombre.trim();
     }
 
-
-public void setCorreo(String correo) {
+    public void setCorreo(String correo) {
         this.correo = correo == null ? null : correo.trim().toLowerCase();
     }
 
-
-public void setTelefono(String telefono) {
+    public void setTelefono(String telefono) {
         this.telefono = telefono == null ? null : telefono.trim();
     }
-
-
-
 }

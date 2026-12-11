@@ -24,6 +24,7 @@ import { UiTable } from '../../../shared/ui/ui-table/ui-table';
 import { leerErrorApi } from '../../../utils/api-error';
 import { fechaCorta, horaCorta } from '../../../utils/fecha';
 import { hoyIso, lunesDe, sumarDias } from '../../../utils/semana';
+import { DIAS_ANTICIPACION, fechaMaxEvento, fechaMinEvento } from '../../../utils/validaciones';
 
 /** El backend exige que la hora de fin sea posterior a la de inicio. */
 function horasValidas(grupo: AbstractControl): ValidationErrors | null {
@@ -131,12 +132,23 @@ export class AdminAerobicos implements OnInit {
   readonly editando = signal<ClaseAerobica | null>(null);
   readonly guardando = signal(false);
   readonly errorModal = signal('');
+  readonly fechaMin = fechaMinEvento();
+  readonly fechaMax = fechaMaxEvento();
+
+  /** Solo al crear: mínimo 2 días de anticipación y dentro del año actual. */
+  private readonly fechaEvento = (c: AbstractControl): ValidationErrors | null => {
+    if (this.editando() || !c.value) return null;
+    if (c.value < fechaMinEvento()) return { fechaMin: true };
+    if (c.value > fechaMaxEvento()) return { fechaMax: true };
+    return null;
+  };
+
   readonly formClase = this.fb.nonNullable.group(
     {
       nombre: ['', [Validators.required, Validators.maxLength(120)]],
       descripcion: [''],
       instructorId: ['', Validators.required],
-      fecha: ['', Validators.required],
+      fecha: ['', [Validators.required, this.fechaEvento]],
       horaInicio: ['', Validators.required],
       horaFin: ['', Validators.required],
       cupoMaximo: [20, [Validators.required, Validators.min(1), Validators.max(1000)]],
@@ -204,7 +216,7 @@ export class AdminAerobicos implements OnInit {
   abrirNuevo(fechaIso?: string): void {
     this.editando.set(null);
     this.formClase.reset({
-      nombre: '', descripcion: '', instructorId: '', fecha: fechaIso ?? hoyIso(),
+      nombre: '', descripcion: '', instructorId: '', fecha: fechaIso ?? fechaMinEvento(),
       horaInicio: '', horaFin: '', cupoMaximo: 20,
     });
     this.errorModal.set('');
@@ -352,6 +364,8 @@ export class AdminAerobicos implements OnInit {
     const c = this.formClase.controls[campo];
     if (!c.touched || !c.errors) return '';
     if (c.errors['required']) return 'Este campo es obligatorio';
+    if (c.errors['fechaMin']) return `Debes programar la clase con al menos ${DIAS_ANTICIPACION} días de anticipación`;
+    if (c.errors['fechaMax']) return `La fecha no puede pasar del año ${new Date().getFullYear()}`;
     if (c.errors['maxlength']) return `Máximo ${c.errors['maxlength'].requiredLength} caracteres`;
     if (c.errors['min']) return 'El cupo mínimo es 1';
     if (c.errors['max']) return 'Cupo demasiado alto';

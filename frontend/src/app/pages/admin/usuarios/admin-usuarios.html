@@ -22,7 +22,7 @@
     <app-table etiqueta="Usuarios">
         <thead>
           <tr>
-            <th>#</th>
+           
             <th>Usuario</th>
             <th>Rol</th>
             <th>Estado</th>
@@ -32,7 +32,7 @@
         <tbody>
           @for (usuario of pagina()?.content ?? []; track usuario.id) {
             <tr>
-              <td class="cell-muted">{{ usuario.id }}</td>
+            
               <td class="user-name">
                 {{ usuario.usuario }}
                 @if (esCuentaPropia(usuario)) {
@@ -42,7 +42,7 @@
               <td><span [class]="claseRol(usuario.rol)">{{ etiquetaRol(usuario.rol) }}</span></td>
               <td>
                 <span class="badge" [class.badge-success]="usuario.activo" [class.badge-muted]="!usuario.activo">
-
+                  {{ usuario.activo ? 'Activo' : 'Inactivo' }}
                 </span>
               </td>
               <td class="cell-actions">
@@ -63,14 +63,14 @@
                     [title]="esCuentaPropia(usuario) ? 'No puedes desactivar tu propia cuenta' : ''"
                     (click)="pedirCambioEstado(usuario)">
                     <app-icon [nombre]="usuario.activo ? 'ban' : 'check'" />
-
+                    {{ usuario.activo ? 'Desactivar' : 'Activar' }}
                   </button>
                 </div>
               </td>
             </tr>
           } @empty {
             <tr>
-              <td colspan="5" class="empty-state">
+              <td colspan="4" class="empty-state">
                 {{ cargando() ? 'Cargando usuarios...' : 'No hay usuarios para mostrar.' }}
               </td>
             </tr>
@@ -126,12 +126,18 @@
             <label class="field-label" for="password">
               {{ editando() ? 'Nueva contraseña' : 'Contraseña' }}
             </label>
-            <input id="password" name="password" type="password" class="field-input"
-                   [class.field-input--invalid]="camposError()['password']"
-                   [(ngModel)]="formulario.password" [required]="!editando()"
-                   minlength="8" maxlength="100" autocomplete="new-password" />
+            <span class="relative block">
+              <input id="password" name="password" [type]="mostrarPassword ? 'text' : 'password'" class="field-input pr-20"
+                     [class.field-input--invalid]="camposError()['password']"
+                     [(ngModel)]="formulario.password" [required]="!editando()"
+                     minlength="8" maxlength="32" autocomplete="new-password" />
+              <button type="button" (click)="mostrarPassword = !mostrarPassword"
+                      class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-semibold text-yellow-400">
+                {{ mostrarPassword ? 'Ocultar' : 'Mostrar' }}
+              </button>
+            </span>
             <p class="field-hint">
-              {{ editando() ? 'Déjala vacía para mantener la actual. Si la cambias: mínimo 8 caracteres.' : 'Mínimo 8 caracteres.' }}
+              {{ editando() ? 'Déjala vacía para mantener la actual. Si la cambias: 8-32 caracteres, empieza con letra, con mayúscula, minúscula, número y símbolo (@#$%!&*.,-).' : '8-32 caracteres, empieza con letra, con mayúscula, minúscula, número y símbolo (@#$%!&*.,-).' }}
             </p>
             @if (camposError()['password']) {
               <p class="field-error">{{ camposError()['password'] }}</p>
@@ -168,7 +174,7 @@
               <label class="field-label" for="correo">Correo</label>
               <input id="correo" name="correo" type="email" class="field-input"
                      [class.field-input--invalid]="camposError()['correo']"
-                     [(ngModel)]="formulario.correo" required maxlength="160" autocomplete="off" />
+                     [(ngModel)]="formulario.correo" required maxlength="100" autocomplete="off" />
               @if (camposError()['correo']) {
                 <p class="field-error">{{ camposError()['correo'] }}</p>
               }
@@ -177,9 +183,12 @@
             <div class="field-row">
               <div class="field">
                 <label class="field-label" for="telefono">Teléfono</label>
-                <input id="telefono" name="telefono" type="tel" class="field-input"
+                <input id="telefono" name="telefono" type="tel" inputmode="numeric" class="field-input"
                        [class.field-input--invalid]="camposError()['telefono']"
-                       [(ngModel)]="formulario.telefono" required maxlength="30" autocomplete="off" />
+                       [ngModel]="formulario.telefono" (ngModelChange)="alEscribirTelefono($event)"
+                       title="Celular de 8 dígitos que empiece con 5, 6 o 7"
+                       required maxlength="8" pattern="^[567][0-9]{7}$" placeholder="71234567" autocomplete="off" />
+                <p class="field-hint">Celular de 8 dígitos, empieza con 5, 6 o 7.</p>
                 @if (camposError()['telefono']) {
                   <p class="field-error">{{ camposError()['telefono'] }}</p>
                 }
@@ -189,7 +198,7 @@
                 <label class="field-label" for="fechaNacimiento">Fecha de nacimiento</label>
                 <input id="fechaNacimiento" name="fechaNacimiento" type="date" class="field-input"
                        [class.field-input--invalid]="camposError()['fechaNacimiento']"
-                       [(ngModel)]="formulario.fechaNacimiento" [max]="hoy" required />
+                       [(ngModel)]="formulario.fechaNacimiento" [min]="fechaMin" [max]="hoy" required />
                 @if (camposError()['fechaNacimiento']) {
                   <p class="field-error">{{ camposError()['fechaNacimiento'] }}</p>
                 }

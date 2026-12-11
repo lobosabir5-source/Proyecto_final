@@ -30,6 +30,7 @@ public class CrearClienteRequest {
     private String telefono;
     @NotNull(message = "La fecha de nacimiento es obligatoria")
     @Past(message = "La fecha de nacimiento debe ser anterior a hoy")
+    @FechaNacimientoValida
     private LocalDate fechaNacimiento;
 
     public CrearClienteRequest() { }

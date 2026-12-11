@@ -17,7 +17,7 @@ import { TablaDatos, FilaTabla, CeldaTabla, Columna } from '../components/tabla-
 
 // Mismas reglas que el backend (CrearClienteRequest / ActualizarClienteRequest)
 const REGEX_CORREO = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const REGEX_TELEFONO = /^[+0-9 ()-]{7,30}$/;
+const REGEX_TELEFONO = /^[67]\d{7}$/;
 const REGEX_DOCUMENTO = /^[A-Za-z0-9.-]{5,40}$/;
 const TIPOS_FOTO = ['image/jpeg', 'image/png'];
 const MAX_FOTO_BYTES = 5 * 1024 * 1024;
@@ -167,13 +167,13 @@ interface FormCliente {
               <input id="correo" name="correo" type="email" appEntrada [invalido]="!!campos['correo']" [(ngModel)]="form.correo" maxlength="160" />
             </app-campo>
             <app-campo etiqueta="Teléfono" para="telefono" [error]="campos['telefono']">
-              <input id="telefono" name="telefono" type="tel" appEntrada [invalido]="!!campos['telefono']" [(ngModel)]="form.telefono" placeholder="+591 70000000" />
+              <input id="telefono" name="telefono" type="tel" inputmode="numeric" appEntrada [invalido]="!!campos['telefono']" [(ngModel)]="form.telefono" maxlength="8" placeholder="71234567" />
             </app-campo>
           </div>
 
           <div class="sm:w-1/2">
             <app-campo etiqueta="Fecha de nacimiento" para="fechaNacimiento" [error]="campos['fechaNacimiento']">
-              <input id="fechaNacimiento" name="fechaNacimiento" type="date" appEntrada [invalido]="!!campos['fechaNacimiento']" [max]="hoy" [(ngModel)]="form.fechaNacimiento" />
+              <input id="fechaNacimiento" name="fechaNacimiento" type="date" appEntrada [invalido]="!!campos['fechaNacimiento']" min="1900-01-01" [max]="hoy" [(ngModel)]="form.fechaNacimiento" />
             </app-campo>
           </div>
 
@@ -466,7 +466,7 @@ export class ClientesComponent implements OnInit {
 
     if (!f.telefono.trim()) errores['telefono'] = 'El teléfono es obligatorio';
     else if (!REGEX_TELEFONO.test(f.telefono.trim()))
-      errores['telefono'] = 'El teléfono no tiene un formato válido (7 a 30 dígitos)';
+      errores['telefono'] = 'Escribe un celular boliviano de 8 dígitos que empiece con 6 o 7';
 
     if (!f.fechaNacimiento) errores['fechaNacimiento'] = 'La fecha de nacimiento es obligatoria';
     else if (f.fechaNacimiento >= this.hoy) errores['fechaNacimiento'] = 'La fecha de nacimiento debe ser anterior a hoy';

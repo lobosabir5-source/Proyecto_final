@@ -6,10 +6,10 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Past;
 import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.Size;
 
 import java.time.LocalDate;
-import jakarta.validation.constraints.Positive;
 
 @Getter
 @Setter
@@ -28,10 +28,11 @@ public class RegistroRequest {
 	@NotBlank(message = "El correo es obligatorio")
 	private String correo;
 	@NotBlank(message = "El teléfono es obligatorio")
-	@Pattern(regexp = "^[67][0-9]{7}$", message = "Ingresa solo los 8 dígitos de un celular boliviano que empiece con 6 o 7")
+	@Pattern(regexp = "^[567][0-9]{7}$", message = "Ingresa solo los 8 dígitos de un celular boliviano que empiece con 5, 6 o 7")
 	private String telefono;
 	@NotNull(message = "La fecha de nacimiento es obligatoria")
 	@Past(message = "La fecha de nacimiento debe ser anterior a hoy")
+	@FechaNacimientoValida
 	private LocalDate fechaNacimiento;
 	@NotNull(message = "Elige un plan de membresía")
 	@Positive(message = "El plan no es válido")
