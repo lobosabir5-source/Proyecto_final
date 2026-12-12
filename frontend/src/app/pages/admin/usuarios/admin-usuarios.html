@@ -22,7 +22,6 @@
     <app-table etiqueta="Usuarios">
         <thead>
           <tr>
-           
             <th>Usuario</th>
             <th>Rol</th>
             <th>Estado</th>
@@ -32,7 +31,6 @@
         <tbody>
           @for (usuario of pagina()?.content ?? []; track usuario.id) {
             <tr>
-            
               <td class="user-name">
                 {{ usuario.usuario }}
                 @if (esCuentaPropia(usuario)) {
@@ -155,11 +153,11 @@
             <p class="field-hint">
               {{ editandoCuentaPropia()
                   ? 'No puedes cambiar tu propio rol ni tu nombre de usuario.'
-                  : 'Los clientes necesitan además sus datos personales.' }}
+                  : 'Todos los usuarios nuevos necesitan sus datos personales.' }}
             </p>
           </div>
 
-          @if (esCliente()) {
+          @if (!editando()) {
             <div class="field">
               <label class="field-label" for="nombre">Nombre completo</label>
               <input id="nombre" name="nombre" type="text" class="field-input"

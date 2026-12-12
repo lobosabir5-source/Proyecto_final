@@ -62,9 +62,9 @@ export class PagosComponent implements OnInit {
     });
   }
 
-  metodo(m: string) {
-    return { EFECTIVO: 'Efectivo', TARJETA: 'Tarjeta', TRANSFERENCIA: 'Transferencia' }[m] ?? '—';
-  }
+ metodo(m: string) {
+  return { EFECTIVO: 'Efectivo', QR: 'QR' }[m] ?? '—';
+}
 
   fecha(iso: string) {
     return new Date(iso).toLocaleDateString('es-BO');

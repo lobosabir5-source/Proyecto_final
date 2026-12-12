@@ -1,4 +1,3 @@
-
 export interface CrearPedidoBarItem {
   productoId: number;
   cantidad: number;
@@ -21,6 +20,7 @@ export interface PedidoBarItem {
 export interface PedidoBar {
   id: number;
   usuarioId: number;
+  usuarioNombre: string;
   metodoPagoId: number;
   total: number;
   estado: number;

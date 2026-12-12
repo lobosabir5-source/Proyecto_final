@@ -150,7 +150,7 @@ CREATE TABLE pagos (
   PRIMARY KEY (id),
   KEY idx_pagos_membresia (membresia_id),
   KEY idx_pagos_registrado_por (registrado_por_id),
-  CONSTRAINT chk_pagos_metodo CHECK (metodo IN ('EFECTIVO', 'TARJETA', 'TRANSFERENCIA')),
+  CONSTRAINT chk_pagos_metodo CHECK (metodo IN ('EFECTIVO', 'QR')),
   CONSTRAINT fk_pagos_membresia FOREIGN KEY (membresia_id) REFERENCES membresias (id) ON UPDATE CASCADE,
   CONSTRAINT fk_pagos_usuario FOREIGN KEY (registrado_por_id) REFERENCES usuarios (id) ON UPDATE CASCADE
 ) ENGINE=InnoDB;

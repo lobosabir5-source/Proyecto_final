@@ -1,9 +1,11 @@
 package com.Golds_Gym.Gimnasio.application.service;
 
 import com.Golds_Gym.Gimnasio.application.dto.ActualizarUsuarioRequest;
+import com.Golds_Gym.Gimnasio.application.dto.CrearUsuarioRequest;
 import com.Golds_Gym.Gimnasio.application.dto.UsuarioAdminRespuesta;
 import com.Golds_Gym.Gimnasio.domain.model.Rol;
 import com.Golds_Gym.Gimnasio.domain.model.Usuario;
+import com.Golds_Gym.Gimnasio.domain.repository.ClienteRepository;
 import com.Golds_Gym.Gimnasio.domain.repository.UsuarioRepository;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -18,15 +20,46 @@ public class UsuarioAdminService {
 
     private final UsuarioRepository usuarioRepository;
     private final PasswordEncoder passwordEncoder;
+    private final ClienteRepository clienteRepository;
 
-    public UsuarioAdminService(UsuarioRepository usuarioRepository, PasswordEncoder passwordEncoder) {
+    public UsuarioAdminService(UsuarioRepository usuarioRepository, PasswordEncoder passwordEncoder,
+                               ClienteRepository clienteRepository) {
         this.usuarioRepository = usuarioRepository;
         this.passwordEncoder = passwordEncoder;
+        this.clienteRepository = clienteRepository;
     }
 
     @Transactional(readOnly = true)
     public Page<UsuarioAdminRespuesta> listar(Pageable pageable) {
         return usuarioRepository.findAllByOrderByUsuarioAsc(pageable).map(this::convertir);
+    }
+
+    @Transactional
+    public Usuario crearPersonal(CrearUsuarioRequest request) {
+        if (request.rol() == Rol.CLIENTE) {
+            throw new IllegalArgumentException("Los clientes se crean desde la sección de clientes");
+        }
+        ValidadorCredenciales.validarCorreo(request.correo());
+        ValidadorCredenciales.validarPassword(request.password());
+
+        if (usuarioRepository.existsByUsuarioIgnoreCase(request.usuario())) {
+            throw new IllegalArgumentException("Ese nombre de usuario ya está en uso");
+        }
+        if (usuarioRepository.existsByCorreo(request.correo())
+                || clienteRepository.existsByCorreo(request.correo())) {
+            throw new IllegalArgumentException("El correo ya está registrado");
+        }
+        if (usuarioRepository.existsByTelefono(request.telefono())
+                || clienteRepository.existsByTelefono(request.telefono())) {
+            throw new IllegalArgumentException("El celular ya está registrado");
+        }
+
+        Usuario usuario = new Usuario(request.usuario(), passwordEncoder.encode(request.password()), request.rol());
+        usuario.setNombre(request.nombre());
+        usuario.setCorreo(request.correo());
+        usuario.setTelefono(request.telefono());
+        usuario.setFechaNacimiento(request.fechaNacimiento());
+        return usuarioRepository.save(usuario);
     }
 
     @Transactional

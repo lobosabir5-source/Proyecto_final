@@ -51,5 +51,6 @@ export class InicioComponent {
     { ruta: '/cliente/rutinas', titulo: 'Ver mi rutina', detalle: 'Ejercicios de la semana' },
     { ruta: '/cliente/suscripcion', titulo: 'Mi suscripción', detalle: 'Renovaciones y vencimiento' },
     { ruta: '/cliente/promociones', titulo: 'Promociones', detalle: 'Descuentos activos' },
+    { ruta: '/cliente/pedidos-bar', titulo: 'Pedir al bar', detalle: 'Bebidas, snacks y suplementos' },
   ];
 }

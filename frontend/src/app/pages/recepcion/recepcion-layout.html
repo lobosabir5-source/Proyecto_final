@@ -1,45 +1,94 @@
-<div class="min-h-screen bg-[#0a0a0a] text-white flex">
+<div class="shell shell--recepcion" [attr.data-tema]="tema()">
 
-  <aside class="w-64 shrink-0 bg-[#0d0d0d] border-r border-yellow-500/20 flex flex-col">
-    <div class="px-6 py-6 border-b border-yellow-500/20">
-      <div class="flex items-center gap-3">
-        <div class="w-9 h-9 bg-yellow-400 flex items-center justify-center">
-          <span class="text-black font-black text-lg">G</span>
-        </div>
-        <div>
-          <p class="font-black tracking-widest text-sm">GOLD'S FITNESS</p>
-          <p class="text-[10px] tracking-[0.3em] text-yellow-400">PANEL RECEPCIÓN</p>
-        </div>
+  <!-- HEADER ÚNICO -->
+  <header class="topbar">
+
+    <div class="topbar__brand">
+      <span class="topbar__logo">G</span>
+      <div>
+        <p class="topbar__name">GOLD'S FITNESS</p>
+        <p class="topbar__tag">Panel recepción</p>
       </div>
     </div>
 
-    <nav class="flex-1 overflow-y-auto py-4">
-      @for (grupo of menu; track grupo.seccion) {
-        <div class="mb-6">
-          <p class="px-6 mb-2 text-[10px] tracking-[0.3em] text-yellow-400/70 uppercase">{{ grupo.seccion }}</p>
-          @for (item of grupo.items; track item.route) {
-            <a [routerLink]="item.route"
-               routerLinkActive="bg-yellow-400/10 text-yellow-300 border-l-2 border-yellow-400"
-               class="flex items-center gap-3 px-6 py-2.5 text-sm text-neutral-400 hover:text-white hover:bg-white/5 border-l-2 border-transparent transition-all">
-              <span class="w-1.5 h-1.5 rounded-full bg-current opacity-60"></span>
-              {{ item.label }}
-            </a>
-          }
-        </div>
-      }
-    </nav>
+    <div class="topbar__actions">
+      <span class="topbar__user">
+        Sesión de <strong>{{ usuario() }}</strong>
+      </span>
 
-    <div class="px-6 py-4 border-t border-yellow-500/20">
-      <p class="text-[10px] tracking-[0.3em] text-yellow-400/70 uppercase mb-1">Sesión</p>
-      <p class="text-sm font-semibold mb-3">{{ usuario() }}</p>
-      <button type="button" (click)="cerrarSesion()"
-              class="w-full py-2 text-xs tracking-[0.2em] uppercase border border-yellow-400/40 text-yellow-300 hover:bg-yellow-400 hover:text-black transition">
-        Cerrar sesión
+      <div class="tema-switch" role="group" aria-label="Tema">
+        <button type="button"
+                [class.activo]="tema() === 'oscuro'"
+                (click)="cambiarTema('oscuro')">
+          ☾ <span></span>
+        </button>
+        <button type="button"
+                [class.activo]="tema() === 'claro'"
+                (click)="cambiarTema('claro')">
+          ☀ <span></span>
+        </button>
+      </div>
+
+      <button type="button" class="topbar__logout" (click)="cerrarSesion()">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+          <path d="M16 17l5-5-5-5" />
+          <path d="M21 12H9" />
+        </svg>
+        Salir
       </button>
     </div>
+
+  </header>
+
+  <aside class="sidebar" [class.sidebar--open]="menuAbierto()">
+
+    <section class="sidebar__profile">
+      <span class="sidebar__avatar">{{ inicial() }}</span>
+
+      <div class="sidebar__info">
+        <p class="sidebar__user">{{ usuario() }}</p>
+        <p class="sidebar__role">Recepción</p>
+      </div>
+
+      <button type="button"
+              class="sidebar__toggle"
+              aria-label="Reducir o desplegar menú"
+              (click)="alternarMenu()">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M3 6h18M3 12h18M3 18h18" />
+        </svg>
+      </button>
+    </section>
+
+    @for (grupo of menu; track grupo.seccion) {
+      <p class="sidebar__label">{{ grupo.seccion }}</p>
+      <nav class="sidebar__nav">
+        @for (item of grupo.items; track item.route) {
+          <a class="nav-link"
+             [attr.title]="item.label"
+             [routerLink]="item.route"
+             routerLinkActive="nav-link--active"
+             (click)="cerrarEnMovil()">
+            <span class="nav-mono">{{ item.label.charAt(0) }}</span>
+            <span class="nav-text">{{ item.label }}</span>
+          </a>
+        }
+      </nav>
+    }
+
   </aside>
 
-  <main class="flex-1 overflow-y-auto p-6 sm:p-10">
-    <router-outlet />
-  </main>
+  @if (menuAbierto()) {
+    <div class="shell__overlay" (click)="alternarMenu()"></div>
+  }
+
+  <div class="workspace" [class.workspace--shifted]="menuAbierto()">
+    <main class="workspace__content">
+      <router-outlet />
+    </main>
+  </div>
+
 </div>

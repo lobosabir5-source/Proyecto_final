@@ -4,7 +4,6 @@ import com.Golds_Gym.Gimnasio.application.dto.ActualizarUsuarioRequest;
 import com.Golds_Gym.Gimnasio.application.dto.CrearUsuarioRequest;
 import com.Golds_Gym.Gimnasio.application.dto.CambiarEstadoUsuarioRequest;
 import com.Golds_Gym.Gimnasio.application.dto.UsuarioAdminRespuesta;
-import com.Golds_Gym.Gimnasio.application.service.AuthService;
 import com.Golds_Gym.Gimnasio.application.service.UsuarioAdminService;
 import com.Golds_Gym.Gimnasio.domain.model.Usuario;
 import jakarta.validation.Valid;
@@ -27,17 +26,15 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/api/usuarios")
 public class UsuarioController {
 
-    private final AuthService authService;
     private final UsuarioAdminService usuarioAdminService;
 
-    public UsuarioController(AuthService authService, UsuarioAdminService usuarioAdminService) {
-        this.authService = authService;
+    public UsuarioController(UsuarioAdminService usuarioAdminService) {
         this.usuarioAdminService = usuarioAdminService;
     }
 
     @PostMapping
     public ResponseEntity<UsuarioRespuesta> crear(@Valid @RequestBody CrearUsuarioRequest request) {
-        Usuario usuario = authService.crearUsuario(request.usuario(), request.password(), request.rol());
+        Usuario usuario = usuarioAdminService.crearPersonal(request);
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(new UsuarioRespuesta(usuario.getId(), usuario.getUsuario(), usuario.getRol()));
     }
@@ -67,4 +64,4 @@ public class UsuarioController {
 
     public record UsuarioRespuesta(Long id, String usuario, com.Golds_Gym.Gimnasio.domain.model.Rol rol) {
     }
-}
+}   

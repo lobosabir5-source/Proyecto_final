@@ -153,7 +153,11 @@ export class AdminUsuarios implements OnInit {
       peticion = this.usuarioService.crear({
         usuario: datos.usuario,
         password: datos.password,
-        rol: datos.rol
+        rol: datos.rol,
+        nombre: datos.nombre,
+        correo: datos.correo,
+        telefono: datos.telefono,
+        fechaNacimiento: datos.fechaNacimiento
       });
     }
 
@@ -175,10 +179,6 @@ export class AdminUsuarios implements OnInit {
         this.guardando.set(false);
       }
     });
-  }
-
-  esCliente(): boolean {
-    return !this.editando() && this.formulario.rol === 'CLIENTE';
   }
 
   /** Editando mi propia cuenta: no se puede cambiar rol ni nombre de usuario. */

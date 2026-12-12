@@ -29,5 +29,4 @@ public class PedidoBarController {
     ) {
         return servicio.listar(pagina);
     }
-
 }

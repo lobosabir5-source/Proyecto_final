@@ -21,6 +21,9 @@ const MENU_CLIENTE = [
   { seccion: 'Beneficios', items: [
     { label: 'Promociones', route: '/cliente/promociones' },
   ]},
+  { seccion: 'Bar', items: [
+    { label: 'Pedir al bar', route: '/cliente/pedidos-bar' },
+  ]},
 ];
 
 @Component({

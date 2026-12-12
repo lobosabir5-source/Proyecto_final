@@ -16,6 +16,7 @@ import lombok.Getter;
 import lombok.Setter;
 import lombok.NoArgsConstructor;
 
+import java.time.LocalDate;
 import java.util.Collection;
 import java.util.List;
 
@@ -42,7 +43,21 @@ public class Usuario implements UserDetails {
 
     @Column(nullable = false)
     private boolean activo = true;
-public Usuario(String usuario, String password, Rol rol) {
+
+    // Datos personales del personal (admin / recepcionista). Opcionales para cuentas anteriores.
+    @Column(length = 120)
+    private String nombre;
+
+    @Column(length = 100)
+    private String correo;
+
+    @Column(length = 30)
+    private String telefono;
+
+    @Column(name = "fecha_nacimiento")
+    private LocalDate fechaNacimiento;
+
+    public Usuario(String usuario, String password, Rol rol) {
         this.usuario = usuario;
         this.password = password;
         this.rol = rol;

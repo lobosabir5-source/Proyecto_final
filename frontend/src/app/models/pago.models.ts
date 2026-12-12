@@ -1,4 +1,4 @@
-export type MetodoPagoMembresia = 'EFECTIVO' | 'TARJETA' | 'TRANSFERENCIA';
+export type MetodoPagoMembresia = 'EFECTIVO' | 'QR';
 
 export interface PagoMembresia {
   id: number;

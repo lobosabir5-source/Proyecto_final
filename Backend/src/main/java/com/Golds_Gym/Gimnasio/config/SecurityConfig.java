@@ -38,11 +38,23 @@ public class SecurityConfig {
                     .requestMatchers(HttpMethod.POST, "/api/auth/login", "/api/auth/register", "/api/auth/register/verify").permitAll()
                     // Cualquiera (sin sesión) puede LEER el catálogo público y las imágenes. Solo GET: nadie puede escribir.
                     .requestMatchers(HttpMethod.GET, "/api/public/**", "/uploads/**").permitAll()
+
+                    // ===== NUEVO: Recepción puede registrar ventas del bar =====
+                    // (deben ir ANTES de la regla /api/admin/**)
+                    .requestMatchers(HttpMethod.GET, "/api/admin/productos-bar/**", "/api/admin/metodos-pago-bar/**")
+                        .hasAnyRole("ADMIN", "RECEPCIONISTA")
+                    .requestMatchers(HttpMethod.GET, "/api/admin/pedidos-bar/**")
+                        .hasAnyRole("ADMIN", "RECEPCIONISTA")
+                    .requestMatchers(HttpMethod.POST, "/api/admin/pedidos-bar")
+                        .hasAnyRole("ADMIN", "RECEPCIONISTA")
+                    // ===========================================================
+
                     .requestMatchers("/api/admin/**").hasRole("ADMIN")
                     // Recepción también edita clientes
                     .requestMatchers(HttpMethod.PUT, "/api/recepcion/clientes/**").hasAnyRole("ADMIN", "RECEPCIONISTA")
                     .requestMatchers(HttpMethod.DELETE, "/api/recepcion/clientes/**").hasRole("ADMIN")
                     .requestMatchers("/api/recepcion/**").hasAnyRole("ADMIN", "RECEPCIONISTA")
+                    .requestMatchers(HttpMethod.POST, "/api/cliente/bar/**").denyAll()
                     .requestMatchers("/api/cliente/**").hasAnyRole("ADMIN", "CLIENTE")
                     .requestMatchers("/api/usuarios/**").hasRole("ADMIN")
                     .anyRequest().authenticated())

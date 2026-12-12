@@ -21,6 +21,10 @@ export interface CrearUsuario {
   usuario: string;
   password: string;
   rol: Rol;
+  nombre: string;
+  correo: string;
+  telefono: string;
+  fechaNacimiento: string;
 }
 export interface ActualizarUsuario {
   usuario: string;

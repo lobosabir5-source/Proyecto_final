@@ -9,6 +9,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
+
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.*;
@@ -20,19 +21,28 @@ public class PedidoBarService {
     private final ProductoBarRepository productos;
     private final UsuarioRepository usuarios;
     private final MetodoPagoBarRepository metodos;
+    private final ClienteRepository clientes;
 
     public PedidoBarService(PedidoBarRepository pedidos, PedidoBarDetalleRepository detalles,
                             ProductoBarRepository productos, UsuarioRepository usuarios,
-                            MetodoPagoBarRepository metodos) {
+                            MetodoPagoBarRepository metodos, ClienteRepository clientes) {
         this.pedidos = pedidos;
         this.detalles = detalles;
         this.productos = productos;
         this.usuarios = usuarios;
         this.metodos = metodos;
+        this.clientes = clientes;
     }
 
+    /** Admin / recepción: venta de mostrador, nace Registrada + Pagada. */
     @Transactional
     public PedidoBarRespuesta crear(CrearPedidoBarRequest request) {
+        return crear(request, true);
+    }
+
+    /** pagado = true → Pagado; pagado = false → Pendiente de pago. */
+    @Transactional
+    public PedidoBarRespuesta crear(CrearPedidoBarRequest request, boolean pagado) {
         Usuario usuario = usuarios.findById(request.getUsuarioId())
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Usuario no encontrado"));
         if (!usuario.isActivo()) throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Usuario inactivo");
@@ -75,8 +85,8 @@ public class PedidoBarService {
         pedido.setUsuario(usuario);
         pedido.setMetodoPago(metodo);
         pedido.setTotal(total);
-        pedido.setEstado((byte) 1); // Pendiente
-        pedido.setEstadoPago((byte) 0); // Pendiente de pago, no simula cobro
+        pedido.setEstado((byte) 1);                     // Registrada
+        pedido.setEstadoPago((byte) (pagado ? 1 : 0));  // 1 = Pagado, 0 = Pendiente
         pedido.setFechaPedido(LocalDateTime.now());
         pedidos.saveAndFlush(pedido);
         for (PedidoBarDetalle linea : lineas) linea.setPedido(pedido);
@@ -98,10 +108,23 @@ public class PedidoBarService {
                 .map(p -> convertir(p, detalles.findByPedidoIdOrderByIdAsc(p.getId())));
     }
 
+    /** Pedidos de un cliente (para "Mis pedidos"). */
+    @Transactional(readOnly = true)
+    public Page<PedidoBarRespuesta> listarDeUsuario(Long usuarioId, int pagina) {
+        if (pagina < 0) throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Página inválida");
+        return pedidos.findByUsuarioId(usuarioId, PageRequest.of(pagina, 10, Sort.by(Sort.Direction.DESC, "id")))
+                .map(p -> convertir(p, detalles.findByPedidoIdOrderByIdAsc(p.getId())));
+    }
+
+    private String nombreDe(Usuario u) {
+        return clientes.findByUsuarioId(u.getId()).map(Cliente::getNombre).orElse(u.getUsuario());
+    }
+
     private PedidoBarRespuesta convertir(PedidoBar p, List<PedidoBarDetalle> lineas) {
         PedidoBarRespuesta r = new PedidoBarRespuesta();
         r.setId(p.getId());
         r.setUsuarioId(p.getUsuario().getId());
+        r.setUsuarioNombre(nombreDe(p.getUsuario()));
         r.setMetodoPagoId(p.getMetodoPago().getId());
         r.setTotal(p.getTotal());
         r.setEstado(p.getEstado());

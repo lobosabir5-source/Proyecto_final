@@ -79,6 +79,7 @@ export const routes: Routes = [
           { path: 'permisos', loadComponent: () => import('./pages/cliente/permisos/permisos').then(m => m.PermisosComponent) },
           { path: 'promociones', loadComponent: () => import('./pages/cliente/promociones/promociones').then(m => m.PromocionesComponent) },
           { path: 'perfil', loadComponent: () => import('./pages/cliente/perfil/perfil').then(m => m.PerfilComponent) },
+          { path: 'pedidos-bar', loadComponent: () => import('./pages/cliente/pedidos-bar/pedidos-bar').then(m => m.PedidosBarClienteComponent) },
         ]
       },
     ]

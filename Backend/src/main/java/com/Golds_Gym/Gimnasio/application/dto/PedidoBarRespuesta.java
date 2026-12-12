@@ -10,6 +10,7 @@ import java.util.List;
 public class PedidoBarRespuesta {
     private Integer id;
     private Long usuarioId;
+    private String usuarioNombre;
     private Integer metodoPagoId;
     private BigDecimal total;
     private Byte estado;

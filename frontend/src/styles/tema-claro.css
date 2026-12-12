@@ -483,3 +483,183 @@ html .shell[data-tema=claro] .workspace__content app-admin-configuracion [role="
 html .shell[data-tema=claro] .workspace__content app-admin-configuracion [role="status"] {
   background: #f6edc2; border: 1px solid var(--gold-metal); color: #5c4400;
 }
+/* =====================================================
+   CATEGORÍAS DEL BAR (CSS propio oscuro con !important)
+   ===================================================== */
+html .shell[data-tema=claro] .workspace__content app-categorias-bar h1 { color: var(--ink); font-weight: 800; }
+html .shell[data-tema=claro] .workspace__content app-categorias-bar header p { color: var(--muted); }
+html .shell[data-tema=claro] .workspace__content app-categorias-bar header button {
+  background: linear-gradient(180deg, #fde047, #facc15);
+  border: 1px solid var(--gold-metal);
+  color: var(--ink);
+  font-weight: 700;
+}
+html .shell[data-tema=claro] .workspace__content app-categorias-bar header button:hover {
+  background: var(--ink);
+  color: var(--gold);
+}
+
+html .shell[data-tema=claro] .workspace__content app-categorias-bar .categories-panel {
+  background: var(--paper);
+  border: 1px solid var(--gold-line) !important;
+  box-shadow: var(--shadow);
+}
+html .shell[data-tema=claro] .workspace__content app-categorias-bar .categories-panel__header {
+  background: var(--paper);
+  border-bottom: 1px solid var(--gold-faint) !important;
+}
+html .shell[data-tema=claro] .workspace__content app-categorias-bar .categories-panel__header h2 { color: var(--ink); font-weight: 800; }
+html .shell[data-tema=claro] .workspace__content app-categorias-bar .categories-panel__header p { color: var(--muted); }
+
+html .shell[data-tema=claro] .workspace__content app-categorias-bar app-table table {
+  background: var(--paper) !important;
+  color: var(--ink-2);
+}
+html .shell[data-tema=claro] .workspace__content app-categorias-bar app-table thead,
+html .shell[data-tema=claro] .workspace__content app-categorias-bar app-table th {
+  background: var(--ink) !important;
+  color: var(--gold) !important;
+  border-color: var(--gold-metal) !important;
+}
+html .shell[data-tema=claro] .workspace__content app-categorias-bar app-table thead tr {
+  border-color: var(--gold-metal) !important;
+}
+html .shell[data-tema=claro] .workspace__content app-categorias-bar app-table td {
+  background: var(--paper) !important;
+  color: var(--ink-2) !important;
+  border-bottom: 1px solid var(--gold-faint) !important;
+}
+html .shell[data-tema=claro] .workspace__content app-categorias-bar app-table tbody tr:hover td {
+  background: var(--ink) !important;
+  color: var(--gold) !important;
+}
+html .shell[data-tema=claro] .workspace__content app-categorias-bar app-table tbody td[colspan] {
+  color: var(--muted) !important;
+}
+html .shell[data-tema=claro] .workspace__content app-categorias-bar app-table button {
+  background: #fff;
+  border: 1px solid var(--gold-line);
+  color: var(--ink);
+}
+html .shell[data-tema=claro] .workspace__content app-categorias-bar app-table tbody tr:hover button {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--ink);
+}
+
+/* Formulario de crear/editar categoría */
+html .shell[data-tema=claro] .workspace__content app-categorias-bar > section > div.rounded-xl {
+  background: var(--paper);
+  border: 1px solid var(--gold-line);
+  box-shadow: var(--shadow);
+}
+html .shell[data-tema=claro] .workspace__content app-categorias-bar > section > div.rounded-xl h2 { color: var(--ink); }
+html .shell[data-tema=claro] .workspace__content app-categorias-bar label { color: var(--ink-2); }
+html .shell[data-tema=claro] .workspace__content app-categorias-bar textarea,
+html .shell[data-tema=claro] .workspace__content app-categorias-bar input {
+  background: #fff;
+  color: var(--ink);
+  border: 1px solid rgba(110, 100, 60, .45);
+}
+html .shell[data-tema=claro] .workspace__content app-categorias-bar textarea::placeholder { color: #9a916f; }
+html .shell[data-tema=claro] .workspace__content app-categorias-bar form button[type="submit"] {
+  background: linear-gradient(180deg, #fde047, #facc15);
+  border: 1px solid var(--gold-metal);
+  color: var(--ink);
+}
+html .shell[data-tema=claro] .workspace__content app-categorias-bar form button[type="button"] {
+  background: #fff;
+  border: 1px solid var(--gold-line);
+  color: var(--ink);
+}
+html .shell[data-tema=claro] .workspace__content app-categorias-bar [role="status"] {
+  background: #f6edc2; border: 1px solid var(--gold-metal); color: #5c4400;
+}
+html .shell[data-tema=claro] .workspace__content app-categorias-bar [role="alert"] {
+  background: #fbe7e3; border: 1px solid #c8776b; color: #7a1d12;
+}
+
+/* =====================================================
+   HOVER GLOBAL: fondo negro + letras doradas
+   ===================================================== */
+
+/* Menú, botones secundarios y controles */
+html .shell[data-tema=claro] .nav-link:hover,
+html .shell[data-tema=claro] .btn-secondary:hover,
+html .shell[data-tema=claro] .panel-link:hover,
+html .shell[data-tema=claro] .sidebar__toggle:hover,
+html .shell[data-tema=claro] .modal-close:hover,
+html .shell[data-tema=claro] .tema-switch button:hover:not(.activo),
+html .shell[data-tema=claro] .btn-primary:hover,
+html .shell[data-tema=claro] .topbar__logout:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--gold);
+}
+
+/* Botones Tailwind de acción (Editar, Completar, Cancelar, etc.) */
+html .shell[data-tema=claro] button.bg-blue-50:hover,
+html .shell[data-tema=claro] button.bg-red-50:hover,
+html .shell[data-tema=claro] button.bg-yellow-50:hover,
+html .shell[data-tema=claro] button.bg-green-50:hover,
+html .shell[data-tema=claro] .hover\:bg-yellow-400:hover,
+html .shell[data-tema=claro] .bg-yellow-400:hover {
+  background-color: var(--ink);
+  border-color: var(--ink);
+  color: var(--gold);
+}
+html .shell[data-tema=claro] .hover\:border-yellow-400:hover {
+  background-color: var(--ink);
+  border-color: var(--ink);
+  color: var(--gold);
+}
+
+/* Paginación */
+html .shell[data-tema=claro] nav[aria-label="Paginación"] button:hover:not(:disabled) {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--gold);
+}
+
+/* Filas de tabla */
+html .shell[data-tema=claro] .table tbody tr:hover,
+html .shell[data-tema=claro] .hover\:bg-yellow-400\/5:hover,
+html .shell[data-tema=claro] .hover\:bg-slate-50:hover,
+html .shell[data-tema=claro] tbody tr.hover\:bg-slate-50:hover {
+  background: var(--ink);
+}
+html .shell[data-tema=claro] .table tbody tr:hover td,
+html .shell[data-tema=claro] .table tbody tr:hover td *:not(button):not(.badge),
+html .shell[data-tema=claro] .hover\:bg-yellow-400\/5:hover td,
+html .shell[data-tema=claro] .hover\:bg-yellow-400\/5:hover td *:not(button):not(.badge),
+html .shell[data-tema=claro] .hover\:bg-slate-50:hover td,
+html .shell[data-tema=claro] .hover\:bg-slate-50:hover td *:not(button):not(.badge) {
+  color: var(--gold);
+}
+/* Recepción: iniciales del menú */
+.shell[data-tema=claro] .nav-mono { border-color: var(--gold-line); color: var(--ink-2); background: #fff; }
+html .shell[data-tema=claro] .nav-link:hover .nav-mono,
+html .shell[data-tema=claro] .nav-link--active .nav-mono { border-color: var(--gold); color: var(--gold); background: transparent; }
+.shell[data-tema=claro] .topbar__name { letter-spacing: .12em; }
+/* =====================================================
+   RECEPCIÓN: acentos en dorado oscuro (legible sobre marfil)
+   ===================================================== */
+html .shell--recepcion[data-tema=claro] {
+  --gold-text: #8a6508;
+}
+
+/* Títulos, eyebrows, cifras y montos en dorado */
+html .shell--recepcion[data-tema=claro] .text-yellow-300,
+html .shell--recepcion[data-tema=claro] .text-yellow-400 {
+  color: var(--gold-text);
+  font-weight: 800;
+}
+
+/* Avatares con iniciales: texto oscuro sobre fondo dorado */
+html .shell--recepcion[data-tema=claro] .bg-yellow-400\/10 {
+  background-color: var(--gold);
+  color: var(--ink);
+}
+
+/* Etiquetas de sección del menú */
+html .shell--recepcion[data-tema=claro] .sidebar__label { color: var(--gold-text); }

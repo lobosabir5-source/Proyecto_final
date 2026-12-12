@@ -14,5 +14,9 @@ public interface UsuarioRepository extends JpaRepository<Usuario, Long> {
 
     boolean existsByUsuarioIgnoreCase(String usuario);
 
+    boolean existsByCorreo(String correo);
+
+    boolean existsByTelefono(String telefono);
+
     Page<Usuario> findAllByOrderByUsuarioAsc(Pageable pageable);
 }
